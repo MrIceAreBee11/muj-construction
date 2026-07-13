@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" width="320" height="120">
+  <g transform="translate(160, 60)" text-anchor="middle">
+    <!-- Row 1: Icon & Main Text -->
+    <g transform="translate(-98, -25)">
+      <!-- Box Logo -->
+      <rect x="0" y="0" width="32" height="32" fill="none" stroke="#007A48" stroke-width="4.5" />
+      <!-- W Path inside Box -->
+      <path d="M 4 8 L 12 24 L 20 12 L 28 24" fill="none" stroke="#007A48" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" />
+      <!-- Text WASSER -->
+      <text x="42" y="29" font-family="'Arial Black', 'Impact', sans-serif" font-size="34" font-weight="900" fill="#007A48" text-anchor="start" letter-spacing="-0.5">WASSER</text>
+    </g>
+    <!-- Row 2: Tagline -->
+    <text x="0" y="28" font-family="'Arial', sans-serif" font-size="10.5" font-weight="900" fill="#1A1818" letter-spacing="1.2">EMPOWERED BY INNOVATION</text>
+  </g>
+</svg>
