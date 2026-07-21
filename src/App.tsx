@@ -776,11 +776,11 @@ export default function App() {
                   <div className="max-w-4xl mx-auto px-6 text-center relative z-10 flex flex-col items-center">
 
                     <span className="text-[#FF1E27] font-mono text-[10px] md:text-xs font-bold uppercase tracking-[0.3em] block mb-4">
-                      Start Your Next Project
+                      Konsultasikan Proyek Anda
                     </span>
 
                     <InteractiveHeading
-                      text={"BUILD WITH A TEAM YOU CAN TRUST"}
+                      text={"WUJUDKAN VISI ANDA BERSAMA KAMI"}
                       as="h2"
                       variant="default"
                       parallaxDirection="right"
@@ -789,27 +789,27 @@ export default function App() {
                     />
 
                     <p className="text-neutral-400 text-xs sm:text-sm leading-relaxed max-w-xl mb-10 font-sans font-medium">
-                      From planning through completion, MUJ delivers reliable construction solutions backed by years of hands-on experience. Tell us about your project and let our team bring your vision to life.
+                      Dari perencanaan hingga serah terima, tim MUJ siap mendampingi setiap tahap proyek Anda. Hubungi kami sekarang untuk konsultasi gratis dan penawaran yang disesuaikan dengan kebutuhan Anda.
                     </p>
 
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
                       <motion.button
                         whileHover={{ scale: 1.05, y: -2 }}
                         whileTap={{ scale: 0.98, y: 0 }}
-                        onClick={() => openModal('contact')}
+                        onClick={() => { setCurrentPage('contact'); scrollToTop(); }}
                         className="w-full sm:w-auto clip-chamfer bg-[#0156C5] hover:bg-[#017CFF] text-white font-bold text-xs tracking-wider uppercase px-8 py-4.5 flex items-center justify-center gap-2.5 transition-colors cursor-pointer shadow-xl shadow-blue-950/25"
                       >
-                        <span>Get In Touch</span>
+                        <span>Hubungi Kami</span>
                         <ChevronRight size={16} className="stroke-[3px]" />
                       </motion.button>
 
                       <motion.button
                         whileHover={{ scale: 1.05, y: -2 }}
                         whileTap={{ scale: 0.98, y: 0 }}
-                        onClick={() => { setCurrentPage('projects'); window.scrollTo({ top: 0 }); }}
+                        onClick={() => { setCurrentPage('services'); scrollToTop(); }}
                         className="w-full sm:w-auto group inline-flex items-center justify-center font-display text-xs font-bold tracking-wider text-white uppercase transition-colors py-4.5 px-6 border border-neutral-800 hover:border-[#FF1E27]/50 rounded-sm bg-neutral-950/50 hover:bg-[#FF1E27]/5 cursor-pointer"
                       >
-                        <span>View Our Projects</span>
+                        <span>Lihat Layanan Kami</span>
                         <ArrowRight size={14} className="ml-2 text-[#FF1E27] group-hover:translate-x-1 transition-transform" />
                       </motion.button>
                     </div>

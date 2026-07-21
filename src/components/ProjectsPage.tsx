@@ -433,7 +433,7 @@ export default function ProjectsPage({
             alt="Project background"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-black" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/25 to-black/65" />
           {/* Subtle blue/red atmosphere glows */}
           <div className="absolute top-1/4 left-10 w-[400px] h-[400px] bg-[#0156C5]/5 rounded-full blur-[150px]" />
           <div className="absolute bottom-1/4 right-10 w-[400px] h-[400px] bg-[#FF1E27]/5 rounded-full blur-[150px]" />
@@ -854,9 +854,9 @@ export default function ProjectsPage({
           <img 
             src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1920&q=90" 
             alt="City Skyline Night background"
-            className="w-full h-full object-cover opacity-30"
+            className="w-full h-full object-cover opacity-55"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-black" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/50" />
           <div className="absolute top-1/2 left-1/3 w-[350px] h-[350px] bg-[#0156C5]/5 rounded-full blur-[140px]" />
         </div>
 

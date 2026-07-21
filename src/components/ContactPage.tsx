@@ -3,21 +3,14 @@ import { scrollToTop } from '../lib/scroll';
 import Logo from './Logo';
 import { motion, AnimatePresence } from 'motion/react';
 import Footer from './Footer';
-import { 
-  MapPin, 
-  Phone, 
-  Mail, 
+import {
+  MapPin,
+  Phone,
+  Mail,
   Check,
-  Send,
-  ArrowRight,
   Menu,
   X,
   ChevronDown,
-  ChevronRight,
-  Facebook,
-  Linkedin,
-  Instagram,
-  Youtube,
   ExternalLink
 } from 'lucide-react';
 
@@ -40,13 +33,8 @@ export default function ContactPage({
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isAboutDropdownOpen, setIsAboutDropdownOpen] = useState(false);
   const [isMobileAboutOpen, setIsMobileAboutOpen] = useState(false);
-  
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  });
+
+  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
   const [isSent, setIsSent] = useState(false);
 
   useEffect(() => {
@@ -79,113 +67,48 @@ export default function ContactPage({
   };
 
   const navItems = [
-    { 
-      label: 'Home', 
-      action: () => { 
-        setCurrentNav('home');
-        onBackToHome();
-        scrollToTop();
-        setIsMobileMenuOpen(false);
-      }, 
-      active: false 
-    },
-    { 
-      label: 'About Us', 
-      action: () => {
-        if (setAboutActiveTab) setAboutActiveTab('profile');
-        openModal('about');
-        setIsMobileMenuOpen(false);
-      },
-      hasDropdown: true,
-    },
-    { 
-      label: 'Services', 
-      action: () => {
-        setCurrentNav('services');
-        scrollToTop();
-        setIsMobileMenuOpen(false);
-      }, 
-      active: false 
-    },
-    { 
-      label: 'Projects', 
-      action: () => { 
-        setCurrentNav('projects');
-        scrollToTop();
-        setIsMobileMenuOpen(false);
-      }, 
-      active: false 
-    },
-    { 
-      label: 'Contact', 
-      action: () => {
-        scrollToTop();
-        setIsMobileMenuOpen(false);
-      },
-      active: true
-    },
+    { label: 'Home', action: () => { setCurrentNav('home'); onBackToHome(); scrollToTop(); setIsMobileMenuOpen(false); }, active: false },
+    { label: 'About Us', action: () => {}, hasDropdown: true },
+    { label: 'Services', action: () => { setCurrentNav('services'); scrollToTop(); setIsMobileMenuOpen(false); }, active: false },
+    { label: 'Projects', action: () => { setCurrentNav('projects'); scrollToTop(); setIsMobileMenuOpen(false); }, active: false },
+    { label: 'Contact', action: () => { scrollToTop(); setIsMobileMenuOpen(false); }, active: true },
   ];
 
   return (
-    <div className="min-h-screen bg-neutral-50 text-neutral-900 relative font-sans overflow-x-hidden select-none flex flex-col">
-      
-      {/* ==================== HEADER NAVBAR ==================== */}
-      <header 
+    <div className="min-h-screen bg-[#011328] text-white relative font-sans overflow-x-hidden select-none flex flex-col">
+
+      {/* HEADER NAVBAR */}
+      <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          isScrolled 
-            ? 'bg-white border-b border-neutral-200/80 py-4 shadow-sm' 
-            : 'bg-white py-6 md:py-8 border-b border-neutral-200/60'
+          isScrolled
+            ? 'bg-[#011328]/95 border-b border-white/5 py-4 backdrop-blur-sm'
+            : 'bg-transparent py-6 md:py-8'
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 md:px-16 flex items-center justify-between">
-          
-          {/* Brand Logo & Name */}
-          <div 
-            onClick={() => {
-              setCurrentNav('home');
-              onBackToHome();
-              scrollToTop();
-            }}
+
+          <div
+            onClick={() => { setCurrentNav('home'); onBackToHome(); scrollToTop(); }}
             className="flex items-center gap-3 cursor-pointer group"
           >
             <Logo className="h-10 md:h-11 transition-transform duration-500 group-hover:scale-105" />
-
             <div className="flex flex-col">
-              <span className="font-display font-black text-xl md:text-2xl text-neutral-900 tracking-wide uppercase leading-none">
-                MUJ
-              </span>
-              <span className="tracking-[0.24em] text-[8px] md:text-[9.5px] text-neutral-500 uppercase font-sans font-medium mt-1 leading-none">
-                CONSTRUCTION
-              </span>
+              <span className="font-display font-black text-xl md:text-2xl text-white tracking-wide uppercase leading-none">MUJ</span>
+              <span className="tracking-[0.24em] text-[8px] md:text-[9.5px] text-white/40 uppercase font-sans font-medium mt-1 leading-none">CONSTRUCTION</span>
             </div>
           </div>
 
-          {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-10">
             {navItems.map((item, idx) => {
               const isAboutUs = item.label === 'About Us';
               return (
-                <div 
-                  key={idx}
-                  className="relative"
-                  onMouseEnter={() => {
-                    if (isAboutUs) setIsAboutDropdownOpen(true);
-                  }}
-                  onMouseLeave={() => {
-                    if (isAboutUs) setIsAboutDropdownOpen(false);
-                  }}
+                <div key={idx} className="relative"
+                  onMouseEnter={() => { if (isAboutUs) setIsAboutDropdownOpen(true); }}
+                  onMouseLeave={() => { if (isAboutUs) setIsAboutDropdownOpen(false); }}
                 >
                   <button
-                    onClick={() => {
-                      if (isAboutUs) {
-                        setIsAboutDropdownOpen(!isAboutDropdownOpen);
-                      } else {
-                        item.action();
-                      }
-                    }}
-                    className={`font-sans text-xs md:text-sm font-semibold tracking-wide transition-colors py-1 cursor-pointer flex items-center gap-1 group bg-transparent border-none ${
-                      item.active ? 'text-[#0156C5]' : 'text-neutral-600 hover:text-[#0156C5]'
-                    }`}
+                    onClick={() => { if (isAboutUs) setIsAboutDropdownOpen(!isAboutDropdownOpen); else item.action(); }}
+                    className={`font-sans text-xs md:text-sm font-semibold tracking-wide transition-colors py-1 cursor-pointer flex items-center gap-1 group bg-transparent border-none ${item.active ? 'text-[#0156C5]' : 'text-white/70 hover:text-white'}`}
                   >
                     <span className="relative">
                       {item.label}
@@ -195,24 +118,19 @@ export default function ContactPage({
                           <div className="w-1/2 h-full bg-[#0156C5]" />
                         </div>
                       ) : (
-                        <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-0 group-hover:w-full h-[2px] bg-[#0156C5]/60 transition-all duration-300 origin-center" />
+                        <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-0 group-hover:w-full h-[2px] bg-white/40 transition-all duration-300 origin-center" />
                       )}
                     </span>
-                    {item.hasDropdown && (
-                      <ChevronDown size={12} className="text-neutral-500 group-hover:text-[#0156C5] transition-colors" />
-                    )}
+                    {item.hasDropdown && <ChevronDown size={12} className="text-white/40 group-hover:text-white/70 transition-colors" />}
                   </button>
 
-                  {/* Dropdown Menu for About Us */}
                   {isAboutUs && (
                     <AnimatePresence>
                       {isAboutDropdownOpen && (
-                        <motion.div 
-                          initial={{ opacity: 0, y: 10, scale: 0.98 }}
-                          animate={{ opacity: 1, y: 0, scale: 1 }}
-                          exit={{ opacity: 0, y: 10, scale: 0.98 }}
+                        <motion.div
+                          initial={{ opacity: 0, y: 10, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: 0.98 }}
                           transition={{ duration: 0.15 }}
-                          className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-48 bg-white border border-neutral-200/80 rounded-lg shadow-xl py-2 z-50 text-left"
+                          className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-48 bg-neutral-950 border border-neutral-800 rounded-lg shadow-2xl py-2 z-50 text-left"
                         >
                           {[
                             { label: 'Our Profile', tab: 'profile' },
@@ -223,25 +141,13 @@ export default function ContactPage({
                             <button
                               key={sIdx}
                               onClick={() => {
-                                if (subItem.tab === 'profile') {
-                                  setCurrentNav('profile');
-                                  scrollToTop();
-                                } else if (subItem.tab === 'gallery') {
-                                  setCurrentNav('gallery');
-                                  scrollToTop();
-                                } else if (subItem.tab === 'video') {
-                                  setCurrentNav('video');
-                                  scrollToTop();
-                                } else if (subItem.tab === 'faq') {
-                                  setCurrentNav('faq');
-                                  scrollToTop();
-                                } else {
-                                  if (setAboutActiveTab) setAboutActiveTab(subItem.tab as any);
-                                  openModal('about');
-                                }
+                                if (subItem.tab === 'profile') { setCurrentNav('profile'); scrollToTop(); }
+                                else if (subItem.tab === 'gallery') { setCurrentNav('gallery'); scrollToTop(); }
+                                else if (subItem.tab === 'video') { setCurrentNav('video'); scrollToTop(); }
+                                else if (subItem.tab === 'faq') { setCurrentNav('faq'); scrollToTop(); }
                                 setIsAboutDropdownOpen(false);
                               }}
-                              className="w-full text-left px-5 py-2.5 text-xs text-neutral-700 hover:text-[#0156C5] hover:bg-neutral-50 transition-colors font-medium bg-white border-none"
+                              className="w-full text-left px-5 py-2.5 text-xs text-neutral-300 hover:text-white hover:bg-white/5 transition-colors font-medium bg-transparent border-none"
                             >
                               {subItem.label}
                             </button>
@@ -255,13 +161,11 @@ export default function ContactPage({
             })}
           </nav>
 
-          {/* Action Trigger in Header Placeholder */}
           <div className="hidden lg:block w-[142px] invisible shrink-0"></div>
 
-          {/* Hamburger Menu Mobile */}
-          <button 
+          <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-2 text-neutral-800 hover:text-[#0156C5] transition-colors cursor-pointer bg-transparent border-none"
+            className="lg:hidden p-2 text-white hover:text-white/70 transition-colors cursor-pointer bg-transparent border-none"
             aria-label="Toggle Menu"
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -273,10 +177,8 @@ export default function ContactPage({
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden fixed top-[73px] md:top-[89px] left-0 right-0 bg-white border-b border-neutral-200 z-30 shadow-lg overflow-hidden text-left"
+            initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}
+            className="lg:hidden fixed top-[73px] md:top-[89px] left-0 right-0 bg-neutral-950 border-b border-neutral-900 z-30 shadow-lg overflow-hidden text-left"
           >
             <div className="px-6 py-8 flex flex-col gap-5">
               {navItems.map((item, idx) => {
@@ -284,29 +186,17 @@ export default function ContactPage({
                 return (
                   <div key={idx} className="flex flex-col gap-2">
                     <button
-                      onClick={() => {
-                        if (isAboutUs) {
-                          setIsMobileAboutOpen(!isMobileAboutOpen);
-                        } else {
-                          item.action();
-                        }
-                      }}
-                      className={`font-sans text-sm font-bold tracking-wider uppercase text-left w-full py-1 bg-transparent border-none ${
-                        item.active ? 'text-[#0156C5]' : 'text-neutral-700'
-                      } flex justify-between items-center`}
+                      onClick={() => { if (isAboutUs) setIsMobileAboutOpen(!isMobileAboutOpen); else item.action(); }}
+                      className={`font-sans text-sm font-bold tracking-wider uppercase text-left w-full py-1 bg-transparent border-none ${item.active ? 'text-[#0156C5]' : 'text-white/80'} flex justify-between items-center`}
                     >
                       <span>{item.label}</span>
                       {isAboutUs && (
-                        <ChevronDown 
-                          size={16} 
-                          className={`text-neutral-500 transform transition-transform ${isMobileAboutOpen ? 'rotate-180' : ''}`} 
-                        />
+                        <ChevronDown size={16} className={`text-white/40 transform transition-transform ${isMobileAboutOpen ? 'rotate-180' : ''}`} />
                       )}
                     </button>
 
-                    {/* About Us Submenu for Mobile */}
                     {isAboutUs && isMobileAboutOpen && (
-                      <div className="pl-4 border-l border-neutral-200/80 flex flex-col gap-3 py-1 mt-1">
+                      <div className="pl-4 border-l border-white/10 flex flex-col gap-3 py-1 mt-1">
                         {[
                           { label: 'Our Profile', tab: 'profile' },
                           { label: 'Gallery', tab: 'gallery' },
@@ -316,25 +206,13 @@ export default function ContactPage({
                           <button
                             key={sIdx}
                             onClick={() => {
-                              if (subItem.tab === 'profile') {
-                                setCurrentNav('profile');
-                                scrollToTop();
-                              } else if (subItem.tab === 'gallery') {
-                                setCurrentNav('gallery');
-                                scrollToTop();
-                              } else if (subItem.tab === 'video') {
-                                setCurrentNav('video');
-                                scrollToTop();
-                              } else if (subItem.tab === 'faq') {
-                                setCurrentNav('faq');
-                                scrollToTop();
-                              } else {
-                                if (setAboutActiveTab) setAboutActiveTab(subItem.tab as any);
-                                openModal('about');
-                              }
+                              if (subItem.tab === 'profile') { setCurrentNav('profile'); scrollToTop(); }
+                              else if (subItem.tab === 'gallery') { setCurrentNav('gallery'); scrollToTop(); }
+                              else if (subItem.tab === 'video') { setCurrentNav('video'); scrollToTop(); }
+                              else if (subItem.tab === 'faq') { setCurrentNav('faq'); scrollToTop(); }
                               setIsMobileMenuOpen(false);
                             }}
-                            className="text-left text-xs font-semibold text-neutral-500 hover:text-[#0156C5] py-1 bg-transparent border-none"
+                            className="text-left text-xs font-semibold text-white/40 hover:text-white py-1 bg-transparent border-none"
                           >
                             {subItem.label}
                           </button>
@@ -346,10 +224,7 @@ export default function ContactPage({
               })}
 
               <button
-                onClick={() => {
-                  openModal('quote');
-                  setIsMobileMenuOpen(false);
-                }}
+                onClick={() => { openModal('quote'); setIsMobileMenuOpen(false); }}
                 className="w-full bg-[#0156C5] hover:bg-blue-700 text-white font-bold text-xs uppercase tracking-wider py-4 rounded-lg mt-4 shadow-md transition-colors border-none"
               >
                 Estimate Proposal
@@ -359,21 +234,16 @@ export default function ContactPage({
         )}
       </AnimatePresence>
 
-      {/* ==================== MAIN CONTENT AREA ==================== */}
+      {/* MAIN CONTENT */}
       <main className="flex-1 pt-20 md:pt-24 pb-20">
-        
-        {/* 1. Page Header (Hero Section) */}
-        <div className="max-w-7xl mx-auto px-4 md:px-6 py-8">
-          <section 
-            className="w-full h-[320px] md:h-[380px] min-h-[40vh] relative overflow-hidden rounded-2xl shadow-md bg-cover bg-center bg-no-repeat flex items-center"
-            style={{
-              backgroundImage: `url('https://res.cloudinary.com/dmk3615za/image/upload/v1782985425/contact2_hero_jfl8hx.jpg')`
-            }}
-          >
-            {/* Left-to-Right Dark Gradient Overlay */}
-            <div className="bg-gradient-to-r from-[#011328]/95 via-[#011328]/60 to-transparent absolute inset-0 z-0" />
 
-            {/* Content Elements - Left-shifted via wrapper width constraint while remaining internally centered */}
+        {/* 1. Page Hero Card */}
+        <div className="max-w-7xl mx-auto px-4 md:px-6 py-8">
+          <section
+            className="w-full h-[320px] md:h-[380px] min-h-[40vh] relative overflow-hidden rounded-2xl shadow-md bg-cover bg-center bg-no-repeat flex items-center"
+            style={{ backgroundImage: `url('https://res.cloudinary.com/dmk3615za/image/upload/v1782985425/contact2_hero_jfl8hx.jpg')` }}
+          >
+            <div className="bg-gradient-to-r from-[#011328]/95 via-[#011328]/60 to-transparent absolute inset-0 z-0" />
             <div className="w-full h-full flex flex-col justify-center relative z-10 px-6 md:px-12">
               <div className="mr-auto w-full lg:w-[55%] flex flex-col justify-center items-center text-center gap-3">
                 <span className="text-xs md:text-sm font-mono uppercase tracking-[0.25em] text-[#4FA3E3] font-bold block">
@@ -382,10 +252,7 @@ export default function ContactPage({
                 <h1 className="font-display text-4xl md:text-5xl font-black text-white uppercase tracking-tight">
                   CONTACT OUR TEAM
                 </h1>
-                
-                {/* Red Accent Line */}
                 <div className="w-12 h-[3px] bg-red-600 mt-1 mx-auto" />
-
                 <p className="text-gray-200 text-sm max-w-2xl leading-relaxed">
                   Have a project or partnership inquiry? Reach out to our expert operations, engineering, and support teams. We're here to turn your specifications into reality.
                 </p>
@@ -395,36 +262,34 @@ export default function ContactPage({
         </div>
 
         <div className="max-w-7xl mx-auto px-6 md:px-16 w-full">
-          
-          {/* 2. Main Contact Section (2-Column Grid) */}
+
+          {/* 2. Main Contact Section */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-12 text-left">
-            
-            {/* Left Column (Contact Information - spans 5 columns on large screens) */}
+
+            {/* Left Column — Contact Info */}
             <div className="lg:col-span-5 space-y-8 flex flex-col justify-start">
               <div className="space-y-3">
-                <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#0156C5] font-extrabold block">
+                <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#4FA3E3] font-extrabold block">
                   OFFICE CHANNELS
                 </span>
-                <h2 className="font-display font-semibold text-2xl md:text-3xl text-[#021B4E] uppercase tracking-tight">
+                <h2 className="font-display font-semibold text-2xl md:text-3xl text-white uppercase tracking-tight">
                   Contact Information
                 </h2>
                 <div className="w-12 h-1 bg-[#FF1E27]" />
-                <p className="text-sm text-neutral-500 leading-relaxed max-w-md pt-2">
+                <p className="text-sm text-neutral-400 leading-relaxed max-w-md pt-2">
                   Connect directly with our engineering, procurement, and operations divisions at MUJ Group. Feel free to reach out via phone, email, or by visiting our regional office.
                 </p>
               </div>
 
               <div className="space-y-8 pt-4">
-                {/* Office/Location Block */}
+                {/* Office */}
                 <div className="flex gap-5 items-start group">
                   <div className="p-4 bg-[#0156C5]/10 text-[#0156C5] rounded-xl transition-all group-hover:bg-[#0156C5] group-hover:text-white duration-300 shadow-sm shrink-0">
                     <MapPin size={22} />
                   </div>
                   <div className="space-y-1">
-                    <h4 className="text-[11px] font-mono uppercase tracking-wider text-neutral-400 font-bold">
-                      OFFICE / LOCATION
-                    </h4>
-                    <p className="text-sm text-neutral-800 font-semibold leading-relaxed whitespace-pre-line">
+                    <h4 className="text-[11px] font-mono uppercase tracking-wider text-neutral-400 font-bold">OFFICE / LOCATION</h4>
+                    <p className="text-sm text-white/85 font-semibold leading-relaxed whitespace-pre-line">
                       Mediterania Regency Cikunir Blok C104 - 105{"\n"}
                       Jakamulya, Bekasi Selatan{"\n"}
                       Kota Bekasi - Jawa Barat, Indonesia
@@ -432,83 +297,66 @@ export default function ContactPage({
                   </div>
                 </div>
 
-                {/* Phone Block */}
+                {/* Phone */}
                 <div className="flex gap-5 items-start group">
                   <div className="p-4 bg-[#0156C5]/10 text-[#0156C5] rounded-xl transition-all group-hover:bg-[#0156C5] group-hover:text-white duration-300 shadow-sm shrink-0">
                     <Phone size={22} />
                   </div>
                   <div className="space-y-1.5">
-                    <h4 className="text-[11px] font-mono uppercase tracking-wider text-neutral-400 font-bold">
-                      PHONE
-                    </h4>
+                    <h4 className="text-[11px] font-mono uppercase tracking-wider text-neutral-400 font-bold">PHONE</h4>
                     <div className="space-y-1">
-                      <a href="tel:+6281387135358" className="text-sm md:text-base text-[#0156C5] hover:text-[#FF1E27] font-extrabold block transition-colors">
-                        +62 813-8713-5358
-                      </a>
-                      <a href="tel:+6281380322095" className="text-sm md:text-base text-[#0156C5] hover:text-[#FF1E27] font-extrabold block transition-colors">
-                        +62 813-8032-2095
-                      </a>
+                      <a href="tel:+6281387135358" className="text-sm md:text-base text-[#0156C5] hover:text-[#FF1E27] font-extrabold block transition-colors">+62 813-8713-5358</a>
+                      <a href="tel:+6281380322095" className="text-sm md:text-base text-[#0156C5] hover:text-[#FF1E27] font-extrabold block transition-colors">+62 813-8032-2095</a>
                     </div>
                   </div>
                 </div>
 
-                {/* Email Block */}
+                {/* Email */}
                 <div className="flex gap-5 items-start group">
                   <div className="p-4 bg-[#0156C5]/10 text-[#0156C5] rounded-xl transition-all group-hover:bg-[#0156C5] group-hover:text-white duration-300 shadow-sm shrink-0">
                     <Mail size={22} />
                   </div>
                   <div className="space-y-1.5 overflow-hidden">
-                    <h4 className="text-[11px] font-mono uppercase tracking-wider text-neutral-400 font-bold">
-                      EMAIL
-                    </h4>
+                    <h4 className="text-[11px] font-mono uppercase tracking-wider text-neutral-400 font-bold">EMAIL</h4>
                     <div className="space-y-1">
-                      <a href="mailto:engineering.design@multitechutamajaya.com" className="text-xs sm:text-sm text-[#0156C5] hover:text-[#FF1E27] font-bold block transition-colors break-all">
-                        engineering.design@multitechutamajaya.com
-                      </a>
-                      <a href="mailto:fernandysaiza1980@gmail.com" className="text-xs sm:text-sm text-[#0156C5] hover:text-[#FF1E27] font-bold block transition-colors break-all">
-                        fernandysaiza1980@gmail.com
-                      </a>
+                      <a href="mailto:engineering.design@multitechutamajaya.com" className="text-xs sm:text-sm text-[#0156C5] hover:text-[#FF1E27] font-bold block transition-colors break-all">engineering.design@multitechutamajaya.com</a>
+                      <a href="mailto:fernandysaiza1980@gmail.com" className="text-xs sm:text-sm text-[#0156C5] hover:text-[#FF1E27] font-bold block transition-colors break-all">fernandysaiza1980@gmail.com</a>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Right Column (Contact Form - spans 7 columns on large screens) */}
+            {/* Right Column — Contact Form */}
             <div className="lg:col-span-7">
-              <div className="bg-white border border-neutral-200/80 p-8 md:p-10 rounded-2xl space-y-6 shadow-lg h-auto">
+              <div className="bg-[#03172F] border border-white/10 p-8 md:p-10 rounded-2xl space-y-6 h-auto">
                 <div className="space-y-2">
-                  <h3 className="font-display font-semibold text-xl md:text-2xl text-[#021B4E] uppercase tracking-tight">
+                  <h3 className="font-display font-semibold text-xl md:text-2xl text-white uppercase tracking-tight">
                     Send a Message
                   </h3>
-                  <p className="text-xs md:text-sm text-neutral-500">
+                  <p className="text-xs md:text-sm text-neutral-400">
                     Please enter your project or question details below. All fields are required. Our engineering desk will review and respond shortly.
                   </p>
                 </div>
 
                 <AnimatePresence mode="wait">
                   {isSent ? (
-                    <motion.div 
+                    <motion.div
                       key="success"
-                      initial={{ opacity: 0, scale: 0.95 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.95 }}
+                      initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}
                       className="flex flex-col items-center justify-center py-12 px-4 text-center max-w-md mx-auto"
                     >
-                      <div className="w-16 h-16 bg-emerald-50 border border-emerald-200 text-emerald-600 rounded-full flex items-center justify-center mb-6 shadow-inner">
+                      <div className="w-16 h-16 bg-emerald-900/30 border border-emerald-500/30 text-emerald-400 rounded-full flex items-center justify-center mb-6 shadow-inner">
                         <Check size={28} className="stroke-[3px]" />
                       </div>
-                      <h3 className="font-display text-xl md:text-2xl font-semibold text-[#021B4E] uppercase tracking-tighter mb-3">
+                      <h3 className="font-display text-xl md:text-2xl font-semibold text-white uppercase tracking-tighter mb-3">
                         Message Sent!
                       </h3>
-                      <p className="text-neutral-500 text-xs sm:text-sm leading-relaxed mb-8">
-                        Thank you for reaching out, <span className="text-[#021B4E] font-bold">{formData.name}</span>. Your message has been successfully received by our engineering team. We will respond to <span className="text-[#021B4E] font-medium">{formData.email}</span> shortly.
+                      <p className="text-neutral-400 text-xs sm:text-sm leading-relaxed mb-8">
+                        Thank you for reaching out, <span className="text-white font-bold">{formData.name}</span>. Your message has been successfully received by our engineering team. We will respond to <span className="text-white font-medium">{formData.email}</span> shortly.
                       </p>
                       <button
-                        onClick={() => {
-                          setIsSent(false);
-                          setFormData({ name: '', email: '', subject: '', message: '' });
-                        }}
+                        onClick={() => { setIsSent(false); setFormData({ name: '', email: '', subject: '', message: '' }); }}
                         className="bg-[#0156C5] hover:bg-blue-700 text-white font-bold text-xs uppercase tracking-wider px-6 py-3.5 rounded-lg transition-all cursor-pointer border-none shadow-md shadow-blue-500/10"
                       >
                         Send Another Message
@@ -517,72 +365,42 @@ export default function ContactPage({
                   ) : (
                     <form onSubmit={handleSubmit} className="space-y-6">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                        {/* Name Field */}
                         <div className="space-y-2">
-                          <label className="text-[11px] uppercase font-extrabold tracking-wider text-[#021B4E] block">
-                            Your Name
-                          </label>
+                          <label className="text-[11px] uppercase font-extrabold tracking-wider text-white/70 block">Your Name</label>
                           <input
-                            type="text"
-                            required
-                            name="name"
-                            value={formData.name}
-                            onChange={handleChange}
+                            type="text" required name="name" value={formData.name} onChange={handleChange}
                             placeholder="E.g., John Doe"
-                            className="w-full bg-neutral-50 border border-neutral-200 focus:border-[#0156C5] rounded-lg px-4 py-3 text-sm text-neutral-800 focus:outline-none focus:ring-2 focus:ring-[#0156C5]/15 placeholder-neutral-400 transition-all shadow-sm"
+                            className="w-full bg-[#011328]/60 border border-white/10 focus:border-[#0156C5] rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#0156C5]/20 placeholder-white/20 transition-all"
                           />
                         </div>
-
-                        {/* Email Field */}
                         <div className="space-y-2">
-                          <label className="text-[11px] uppercase font-extrabold tracking-wider text-[#021B4E] block">
-                            Email Address
-                          </label>
+                          <label className="text-[11px] uppercase font-extrabold tracking-wider text-white/70 block">Email Address</label>
                           <input
-                            type="email"
-                            required
-                            name="email"
-                            value={formData.email}
-                            onChange={handleChange}
+                            type="email" required name="email" value={formData.email} onChange={handleChange}
                             placeholder="E.g., johndoe@example.com"
-                            className="w-full bg-neutral-50 border border-neutral-200 focus:border-[#0156C5] rounded-lg px-4 py-3 text-sm text-neutral-800 focus:outline-none focus:ring-2 focus:ring-[#0156C5]/15 placeholder-neutral-400 transition-all shadow-sm"
+                            className="w-full bg-[#011328]/60 border border-white/10 focus:border-[#0156C5] rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#0156C5]/20 placeholder-white/20 transition-all"
                           />
                         </div>
                       </div>
 
-                      {/* Subject Field */}
                       <div className="space-y-2">
-                        <label className="text-[11px] uppercase font-extrabold tracking-wider text-[#021B4E] block">
-                          Subject
-                        </label>
+                        <label className="text-[11px] uppercase font-extrabold tracking-wider text-white/70 block">Subject</label>
                         <input
-                          type="text"
-                          required
-                          name="subject"
-                          value={formData.subject}
-                          onChange={handleChange}
+                          type="text" required name="subject" value={formData.subject} onChange={handleChange}
                           placeholder="E.g., Project Proposal Inquiry"
-                          className="w-full bg-neutral-50 border border-neutral-200 focus:border-[#0156C5] rounded-lg px-4 py-3 text-sm text-neutral-800 focus:outline-none focus:ring-2 focus:ring-[#0156C5]/15 placeholder-neutral-400 transition-all shadow-sm"
+                          className="w-full bg-[#011328]/60 border border-white/10 focus:border-[#0156C5] rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#0156C5]/20 placeholder-white/20 transition-all"
                         />
                       </div>
 
-                      {/* Message Field */}
                       <div className="space-y-2">
-                        <label className="text-[11px] uppercase font-extrabold tracking-wider text-[#021B4E] block">
-                          Message
-                        </label>
+                        <label className="text-[11px] uppercase font-extrabold tracking-wider text-white/70 block">Message</label>
                         <textarea
-                          required
-                          name="message"
-                          rows={5}
-                          value={formData.message}
-                          onChange={handleChange}
+                          required name="message" rows={5} value={formData.message} onChange={handleChange}
                           placeholder="Type your detailed message here..."
-                          className="w-full bg-neutral-50 border border-neutral-200 focus:border-[#0156C5] rounded-lg px-4 py-3 text-sm text-neutral-800 focus:outline-none focus:ring-2 focus:ring-[#0156C5]/15 placeholder-neutral-400 transition-all resize-none shadow-sm"
+                          className="w-full bg-[#011328]/60 border border-white/10 focus:border-[#0156C5] rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#0156C5]/20 placeholder-white/20 transition-all resize-none"
                         />
                       </div>
 
-                      {/* Submit Button */}
                       <motion.button
                         type="submit"
                         whileHover={{ y: -2, scale: 1.01, backgroundColor: "#025dd5", boxShadow: "0 10px 15px -3px rgba(1, 86, 197, 0.3)" }}
@@ -599,59 +417,55 @@ export default function ContactPage({
 
           </div>
 
-          {/* 3. Interactive Map Section */}
-          <div className="mt-16 space-y-6 border-t border-neutral-200 pt-16 text-left w-full">
+          {/* 3. Map Section */}
+          <div className="mt-16 space-y-6 border-t border-white/10 pt-16 text-left w-full">
             <div className="space-y-2">
-              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#0156C5] font-extrabold block">
+              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#4FA3E3] font-extrabold block">
                 LOCATION FINDER
               </span>
-              <h3 className="font-display font-semibold text-2xl text-[#021B4E] uppercase tracking-tight">
+              <h3 className="font-display font-semibold text-2xl text-white uppercase tracking-tight">
                 Interactive Office Map
               </h3>
               <div className="w-12 h-1 bg-[#FF1E27]" />
-              <p className="text-sm text-neutral-500 max-w-xl">
-                Our main operations headquarters is located in Jakamulya, South Bekasi. Use the interactive MapLibre map below to locate or navigate to our office.
+              <p className="text-sm text-neutral-400 max-w-xl">
+                Our main operations headquarters is located in Jakamulya, South Bekasi. Use the interactive map below to locate or navigate to our office.
               </p>
             </div>
 
-            {/* Container for Google Maps Iframe */}
-            <div className="relative w-full h-[400px] md:h-[500px] mt-8 rounded-xl overflow-hidden shadow-lg border border-neutral-200">
-              <a 
+            <div className="relative w-full h-[400px] md:h-[500px] mt-8 rounded-xl overflow-hidden shadow-lg border border-white/10">
+              <a
                 href="https://maps.app.goo.gl/jvh1HALyinFTM5eP8"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="absolute top-4 right-4 z-20 bg-white text-[#011328] font-bold text-[11px] tracking-wider px-4 py-2.5 rounded shadow-md hover:bg-neutral-50 hover:text-[#0156C5] flex items-center gap-2 transition-all duration-200 no-underline border border-neutral-200"
+                className="absolute top-4 right-4 z-20 bg-[#011328] border border-white/20 text-white font-bold text-[11px] tracking-wider px-4 py-2.5 rounded shadow-md hover:bg-[#03172F] hover:text-[#0156C5] flex items-center gap-2 transition-all duration-200 no-underline"
               >
                 <MapPin size={12} className="text-[#FF1E27]" />
                 <span>OPEN IN GOOGLE MAPS</span>
-                <ExternalLink size={12} className="text-neutral-400" />
+                <ExternalLink size={12} className="text-white/40" />
               </a>
 
-              <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.9756741266324!2d106.9578319252064!3d-6.266929496202921!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e698d98335b3933%3A0x5ba7a777a08595ca!2sMediterania%20Regency%20Cikunir%2C%20Jl%20Chrysan%20III!5e0!3m2!1sid!2sid!4v1783052548250!5m2!1sid!2sid" 
-                width="100%" 
-                height="100%" 
-                style={{ border: 0 }} 
-                allowFullScreen={true} 
-                loading="lazy" 
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.9756741266324!2d106.9578319252064!3d-6.266929496202921!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e698d98335b3933%3A0x5ba7a777a08595ca!2sMediterania%20Regency%20Cikunir%2C%20Jl%20Chrysan%20III!5e0!3m2!1sid!2sid!4v1783052548250!5m2!1sid!2sid"
+                width="100%" height="100%"
+                style={{ border: 0 }}
+                allowFullScreen={true}
+                loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 className="w-full h-full border-0"
-              ></iframe>
+              />
             </div>
           </div>
 
         </div>
       </main>
 
-      {/* ==================== FOOTER ==================== */}
-      <Footer 
-        theme="light" 
-        setCurrentPage={setCurrentNav} 
-        openModal={openModal} 
-        setAboutActiveTab={setAboutActiveTab} 
+      <Footer
+        theme="dark"
+        setCurrentPage={setCurrentNav}
+        openModal={openModal}
+        setAboutActiveTab={setAboutActiveTab}
         currentPage="contact"
       />
-
     </div>
   );
 }

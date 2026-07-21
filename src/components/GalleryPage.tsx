@@ -4,19 +4,10 @@ import Logo from './Logo';
 import { motion, AnimatePresence } from 'motion/react';
 import InteractiveHeading from './InteractiveHeading';
 import Footer from './Footer';
-import { 
-  Menu, 
-  X, 
-  ChevronDown, 
-  ChevronRight,
-  Home,
-  Phone,
-  Mail,
-  MapPin,
-  Facebook,
-  Linkedin,
-  Instagram,
-  Youtube
+import {
+  Menu,
+  X,
+  ChevronDown,
 } from 'lucide-react';
 
 const GALLERY_ITEMS = [
@@ -68,8 +59,6 @@ const GALLERY_ITEMS = [
   { id: 41, category: 'Renovation',    title: 'Amar Bank – Interior Finishing',         description: 'Detailed wall finishing and ceiling diffuser installation delivering a polished, professional banking environment.',                                               image: '/projects/Renovasi kantor AMAR BANK (Wallpaper & Diffuser)/2.jpg' },
 ];
 
-
-
 interface GalleryPageProps {
   onBackToHome: () => void;
   openModal: (type: 'quote' | 'about' | 'services' | 'projects' | 'contact' | null) => void;
@@ -107,44 +96,42 @@ export default function GalleryPage({
   }, []);
 
   const navItems = [
-    { 
-      label: 'Home', 
-      action: () => { 
+    {
+      label: 'Home',
+      action: () => {
         setCurrentNav('home');
         onBackToHome();
         scrollToTop();
         setIsMobileMenuOpen(false);
-      }, 
-      active: false 
-    },
-    { 
-      label: 'About Us', 
-      action: () => {
-        // Dropdown handled separately in rendering, acts as an expander
       },
-      hasDropdown: true,
-      active: true // Active because we are on Gallery, which is under About Us group
+      active: false
     },
-    { 
-      label: 'Services', 
+    {
+      label: 'About Us',
+      action: () => {},
+      hasDropdown: true,
+      active: true
+    },
+    {
+      label: 'Services',
       action: () => {
         setCurrentNav('services');
         scrollToTop();
         setIsMobileMenuOpen(false);
-      }, 
-      active: false 
+      },
+      active: false
     },
-    { 
-      label: 'Projects', 
-      action: () => { 
+    {
+      label: 'Projects',
+      action: () => {
         setCurrentNav('projects');
         scrollToTop();
         setIsMobileMenuOpen(false);
-      }, 
-      active: false 
+      },
+      active: false
     },
-    { 
-      label: 'Contact', 
+    {
+      label: 'Contact',
       action: () => {
         openModal('contact');
         setIsMobileMenuOpen(false);
@@ -154,20 +141,19 @@ export default function GalleryPage({
   ];
 
   return (
-    <div className="min-h-screen bg-neutral-50 text-neutral-900 relative font-sans overflow-x-hidden select-none">
-      
-      {/* ==================== HEADER NAVBAR (UNCHANGED EXCEPTION) ==================== */}
-      <header 
+    <div className="min-h-screen bg-[#011328] text-white relative font-sans overflow-x-hidden select-none">
+
+      {/* HEADER NAVBAR */}
+      <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          isScrolled 
-            ? 'bg-white border-b border-neutral-200/80 py-4 shadow-sm' 
-            : 'bg-white py-6 md:py-8 border-b border-neutral-200/60'
+          isScrolled
+            ? 'bg-[#011328]/95 border-b border-white/5 py-4 backdrop-blur-sm'
+            : 'bg-transparent py-6 md:py-8'
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 md:px-16 flex items-center justify-between">
-          
-          {/* Brand Logo & Name */}
-          <div 
+
+          <div
             onClick={() => {
               setCurrentNav('home');
               onBackToHome();
@@ -176,31 +162,25 @@ export default function GalleryPage({
             className="flex items-center gap-3 cursor-pointer group"
           >
             <Logo className="h-10 md:h-11 transition-transform duration-500 group-hover:scale-105" />
-
             <div className="flex flex-col">
-              <span className="font-display font-black text-xl md:text-2xl text-neutral-900 tracking-wide uppercase leading-none">
+              <span className="font-display font-black text-xl md:text-2xl text-white tracking-wide uppercase leading-none">
                 MUJ
               </span>
-              <span className="tracking-[0.24em] text-[8px] md:text-[9.5px] text-neutral-500 uppercase font-sans font-medium mt-1 leading-none">
+              <span className="tracking-[0.24em] text-[8px] md:text-[9.5px] text-white/40 uppercase font-sans font-medium mt-1 leading-none">
                 CONSTRUCTION
               </span>
             </div>
           </div>
 
-          {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-10">
             {navItems.map((item, idx) => {
               const isAboutUs = item.label === 'About Us';
               return (
-                <div 
+                <div
                   key={idx}
                   className="relative"
-                  onMouseEnter={() => {
-                    if (isAboutUs) setIsAboutDropdownOpen(true);
-                  }}
-                  onMouseLeave={() => {
-                    if (isAboutUs) setIsAboutDropdownOpen(false);
-                  }}
+                  onMouseEnter={() => { if (isAboutUs) setIsAboutDropdownOpen(true); }}
+                  onMouseLeave={() => { if (isAboutUs) setIsAboutDropdownOpen(false); }}
                 >
                   <button
                     onClick={() => {
@@ -211,7 +191,7 @@ export default function GalleryPage({
                       }
                     }}
                     className={`font-sans text-xs md:text-sm font-semibold tracking-wide transition-colors py-1 cursor-pointer flex items-center gap-1 group bg-transparent border-none ${
-                      item.active ? 'text-[#0156C5]' : 'text-neutral-600 hover:text-[#0156C5]'
+                      item.active ? 'text-[#0156C5]' : 'text-white/70 hover:text-white'
                     }`}
                   >
                     <span className="relative">
@@ -222,15 +202,14 @@ export default function GalleryPage({
                           <div className="w-1/2 h-full bg-[#0156C5]" />
                         </div>
                       ) : (
-                        <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-0 group-hover:w-full h-[2px] bg-[#0156C5]/60 transition-all duration-300 origin-center" />
+                        <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-0 group-hover:w-full h-[2px] bg-white/40 transition-all duration-300 origin-center" />
                       )}
                     </span>
                     {item.hasDropdown && (
-                      <ChevronDown size={12} className="text-neutral-500 group-hover:text-[#0156C5] transition-colors" />
+                      <ChevronDown size={12} className="text-white/40 group-hover:text-white/70 transition-colors" />
                     )}
                   </button>
 
-                  {/* Dropdown Menu for About Us */}
                   {isAboutUs && (
                     <AnimatePresence>
                       {isAboutDropdownOpen && (
@@ -239,37 +218,26 @@ export default function GalleryPage({
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: 10 }}
                           transition={{ duration: 0.2 }}
-                          className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-48 bg-white border border-neutral-200 rounded-md shadow-xl py-1.5 z-50"
+                          className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-48 bg-neutral-950 border border-neutral-800 rounded-md shadow-2xl py-1.5 z-50"
                         >
                           {[
                             { name: 'Our Profile', id: 'profile' },
                             { name: 'Gallery', id: 'gallery' },
                             { name: 'Video Gallery', id: 'video' },
                             { name: 'FAQ', id: 'faq' },
-                          ].map((subItem, sIdx) => (
+                          ].map((subItem) => (
                             <button
                               key={subItem.id}
                               onClick={() => {
-                                if (subItem.id === 'profile') {
-                                  setCurrentNav('profile');
-                                  scrollToTop();
-                                } else if (subItem.id === 'gallery') {
-                                  // Already on Gallery
-                                  scrollToTop();
-                                } else if (subItem.id === 'video') {
-                                  setCurrentNav('video');
-                                  scrollToTop();
-                                } else if (subItem.id === 'faq') {
-                                  setCurrentNav('faq');
-                                  scrollToTop();
-                                } else {
-                                  if (setAboutActiveTab) setAboutActiveTab(subItem.id as any);
-                                  openModal('about');
-                                }
+                                if (subItem.id === 'profile') { setCurrentNav('profile'); scrollToTop(); }
+                                else if (subItem.id === 'gallery') { scrollToTop(); }
+                                else if (subItem.id === 'video') { setCurrentNav('video'); scrollToTop(); }
+                                else if (subItem.id === 'faq') { setCurrentNav('faq'); scrollToTop(); }
+                                else { if (setAboutActiveTab) setAboutActiveTab(subItem.id as any); openModal('about'); }
                                 setIsAboutDropdownOpen(false);
                               }}
-                              className={`w-full text-left px-4 py-2.5 text-xs transition-colors font-sans block font-semibold tracking-wide cursor-pointer bg-white border-none ${
-                                subItem.id === 'gallery' ? 'text-[#0156C5] bg-neutral-50' : 'text-neutral-700 hover:text-[#0156C5] hover:bg-neutral-50'
+                              className={`w-full text-left px-4 py-2.5 text-xs transition-colors font-sans block font-semibold tracking-wide cursor-pointer bg-transparent border-none ${
+                                subItem.id === 'gallery' ? 'text-[#0156C5] bg-white/5' : 'text-neutral-300 hover:text-white hover:bg-white/5'
                               }`}
                             >
                               {subItem.name}
@@ -284,13 +252,11 @@ export default function GalleryPage({
             })}
           </nav>
 
-          {/* Right Action Button Placeholder */}
           <div className="hidden lg:block w-[142px] invisible shrink-0"></div>
 
-          {/* Mobile Menu Toggle */}
-          <button 
+          <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-2 text-neutral-600 hover:text-neutral-900 transition-colors cursor-pointer bg-transparent border-none"
+            className="lg:hidden p-2 text-white hover:text-white/70 transition-colors cursor-pointer bg-transparent border-none"
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -304,7 +270,7 @@ export default function GalleryPage({
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden fixed top-[73px] left-0 right-0 bg-white border-b border-neutral-200 z-30 overflow-hidden shadow-xl"
+            className="lg:hidden fixed top-[73px] left-0 right-0 bg-neutral-950 border-b border-neutral-900 z-30 overflow-hidden shadow-2xl"
           >
             <div className="px-6 py-6 flex flex-col gap-4 text-left">
               {navItems.map((item, idx) => {
@@ -313,51 +279,37 @@ export default function GalleryPage({
                   <div key={idx} className="flex flex-col">
                     <button
                       onClick={() => {
-                        if (isAboutUs) {
-                          setIsMobileAboutOpen(!isMobileAboutOpen);
-                        } else {
-                          item.action();
-                        }
+                        if (isAboutUs) { setIsMobileAboutOpen(!isMobileAboutOpen); }
+                        else { item.action(); }
                       }}
-                      className={`text-sm font-bold uppercase tracking-wider py-2 transition-colors cursor-pointer flex items-center justify-between text-left bg-white border-none ${
-                        item.active ? 'text-[#0156C5]' : 'text-neutral-700 hover:text-[#0156C5]'
+                      className={`text-sm font-bold uppercase tracking-wider py-2 transition-colors cursor-pointer flex items-center justify-between text-left bg-transparent border-none ${
+                        item.active ? 'text-[#0156C5]' : 'text-white/80 hover:text-white'
                       }`}
                     >
                       <span>{item.label}</span>
-                      {isAboutUs && <ChevronDown size={16} className={`text-neutral-500 transition-transform ${isMobileAboutOpen ? 'rotate-180' : ''}`} />}
+                      {isAboutUs && <ChevronDown size={16} className={`text-white/40 transition-transform ${isMobileAboutOpen ? 'rotate-180' : ''}`} />}
                     </button>
 
                     {isAboutUs && isMobileAboutOpen && (
-                      <div className="pl-4 py-2 flex flex-col gap-2.5 border-l border-neutral-200 mt-1">
+                      <div className="pl-4 py-2 flex flex-col gap-2.5 border-l border-white/10 mt-1">
                         {[
                           { name: 'Our Profile', id: 'profile' },
                           { name: 'Gallery', id: 'gallery' },
                           { name: 'Video Gallery', id: 'video' },
                           { name: 'FAQ', id: 'faq' },
-                        ].map((subItem, sIdx) => (
+                        ].map((subItem) => (
                           <button
                             key={subItem.id}
                             onClick={() => {
-                              if (subItem.id === 'profile') {
-                                setCurrentNav('profile');
-                                scrollToTop();
-                              } else if (subItem.id === 'gallery') {
-                                // Already on gallery page, just scroll up
-                                scrollToTop();
-                              } else if (subItem.id === 'video') {
-                                setCurrentNav('video');
-                                scrollToTop();
-                              } else if (subItem.id === 'faq') {
-                                setCurrentNav('faq');
-                                scrollToTop();
-                              } else {
-                                if (setAboutActiveTab) setAboutActiveTab(subItem.id as any);
-                                openModal('about');
-                              }
+                              if (subItem.id === 'profile') { setCurrentNav('profile'); scrollToTop(); }
+                              else if (subItem.id === 'gallery') { scrollToTop(); }
+                              else if (subItem.id === 'video') { setCurrentNav('video'); scrollToTop(); }
+                              else if (subItem.id === 'faq') { setCurrentNav('faq'); scrollToTop(); }
+                              else { if (setAboutActiveTab) setAboutActiveTab(subItem.id as any); openModal('about'); }
                               setIsMobileMenuOpen(false);
                             }}
                             className={`text-xs py-1 text-left font-semibold cursor-pointer bg-transparent border-none ${
-                              subItem.id === 'gallery' ? 'text-[#0156C5]' : 'text-neutral-500 hover:text-[#0156C5]'
+                              subItem.id === 'gallery' ? 'text-[#0156C5]' : 'text-white/40 hover:text-white'
                             }`}
                           >
                             {subItem.name}
@@ -373,46 +325,34 @@ export default function GalleryPage({
         )}
       </AnimatePresence>
 
-      {/* ==================== PAGE HERO SECTION / BANNER ==================== */}
-      <section 
+      {/* HERO SECTION */}
+      <section
         className="relative w-full h-[450px] md:h-[500px] min-h-[55vh] py-32 bg-cover bg-center bg-no-repeat flex items-center overflow-hidden z-10"
         style={{
           backgroundImage: "url('https://res.cloudinary.com/dmk3615za/image/upload/v1782967588/hero_gallery_yxpk0i.jpg')"
         }}
       >
-        {/* Dark Linear Overlay Tint to optimize legibility */}
-        <div className="absolute inset-0 bg-black/40 z-10" />
+        {/* top scrim — hanya gelap di area navbar, memudar ke tengah */}
+        <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-[#011328]/80 via-[#011328]/35 to-transparent z-10 pointer-events-none" />
 
-        {/* Diagonal dynamic accent light matching company aesthetic */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/25 to-transparent z-15" />
-
-        {/* Content Container */}
         <div className="max-w-7xl mx-auto w-full px-6 md:px-16 h-full flex flex-col justify-center items-start relative z-20 pt-16">
-          
-          {/* Breadcrumb Navigation */}
-          <motion.div 
+
+          <motion.div
             initial={{ opacity: 0, y: -15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
             className="flex items-center gap-2 text-xs md:text-sm font-medium tracking-wide text-white select-none mb-3"
           >
-            <span 
-              onClick={() => {
-                setCurrentNav('home');
-                onBackToHome();
-                scrollToTop();
-              }}
-              className="text-white hover:text-white/80 transition-colors cursor-pointer font-sans"
+            <span
+              onClick={() => { setCurrentNav('home'); onBackToHome(); scrollToTop(); }}
+              className="text-white/70 hover:text-white transition-colors cursor-pointer font-sans"
             >
               Home
             </span>
-            <span className="text-red-600 font-bold">/</span>
-            <span className="text-white font-semibold font-sans uppercase">
-              GALLERY
-            </span>
+            <span className="text-[#FF1E27] font-bold">/</span>
+            <span className="text-white font-semibold font-sans uppercase">GALLERY</span>
           </motion.div>
 
-          {/* Main Page Title */}
           <div className="relative">
             <InteractiveHeading
               text="GALLERY"
@@ -422,17 +362,16 @@ export default function GalleryPage({
               className="font-display text-white font-semibold text-5xl sm:text-6xl lg:text-7xl uppercase tracking-tighter leading-[0.95]"
             />
           </div>
-
         </div>
       </section>
 
-      {/* ==================== PORTFOLIO GRID SECTION ==================== */}
-      <section className="bg-white py-20 px-6 md:px-16">
+      {/* PORTFOLIO GRID SECTION */}
+      <section className="bg-[#011328] py-20 px-6 md:px-16">
         <div className="max-w-7xl mx-auto">
-          
-          {/* Header & Filter Tab Navigation */}
-          <div className="mb-12 border-b border-gray-100 pb-4">
-            <h2 className="text-[#011328] font-bold text-2xl md:text-3xl font-sans tracking-tight mb-5">
+
+          {/* Header & Filter Tabs */}
+          <div className="mb-12 border-b border-white/10 pb-4">
+            <h2 className="text-white font-bold text-2xl md:text-3xl font-sans tracking-tight mb-5">
               From Our Gallery
             </h2>
 
@@ -446,14 +385,14 @@ export default function GalleryPage({
                     className="relative py-2 focus:outline-none transition-colors cursor-pointer bg-transparent border-none shrink-0"
                   >
                     <span className={`text-xs font-semibold tracking-wide uppercase whitespace-nowrap transition-colors duration-200 ${
-                      isActive ? 'text-[#011328]' : 'text-gray-400 hover:text-gray-700'
+                      isActive ? 'text-white' : 'text-white/35 hover:text-white/70'
                     }`}>
                       {category}
                     </span>
                     {isActive && (
                       <motion.div
                         layoutId="activeCategoryIndicator"
-                        className="absolute bottom-0 left-0 right-0 h-[2px] bg-red-600"
+                        className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#FF1E27]"
                         transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                       />
                     )}
@@ -463,9 +402,9 @@ export default function GalleryPage({
             </div>
           </div>
 
-          {/* Premium Masonry 'Zig-Zag' Grid Execution */}
-          <motion.div 
-            layout 
+          {/* Masonry Grid */}
+          <motion.div
+            layout
             className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6"
           >
             <AnimatePresence mode="popLayout">
@@ -479,20 +418,18 @@ export default function GalleryPage({
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.9 }}
                     transition={{ duration: 0.4, ease: 'easeInOut' }}
-                    className="w-full break-inside-avoid rounded-lg overflow-hidden relative shadow-sm hover:shadow-md transition-all duration-300 group cursor-pointer mb-6 bg-neutral-50 border border-neutral-100"
+                    className="w-full break-inside-avoid rounded-sm overflow-hidden relative shadow-lg hover:shadow-xl transition-all duration-300 group cursor-pointer mb-6 bg-[#03172F] border border-white/10 hover:border-white/25"
                   >
-                    {/* Image Card Element */}
                     <div className="relative overflow-hidden w-full h-full">
-                      <img 
-                        src={item.image} 
+                      <img
+                        src={item.image}
                         alt={item.title}
                         referrerPolicy="no-referrer"
                         className="w-full h-auto object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                       />
-                      
-                      {/* Premium Soft Overlay & Details */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-left">
-                        <span className="text-[10px] font-mono tracking-widest text-red-500 uppercase font-bold mb-1">
+
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-left">
+                        <span className="text-[10px] font-mono tracking-widest text-[#FF1E27] uppercase font-bold mb-1">
                           {item.category}
                         </span>
                         <h3 className="text-white font-sans font-bold text-lg leading-snug">
@@ -511,11 +448,11 @@ export default function GalleryPage({
         </div>
       </section>
 
-      <Footer 
-        theme="light" 
-        setCurrentPage={setCurrentNav} 
-        openModal={openModal} 
-        setAboutActiveTab={setAboutActiveTab} 
+      <Footer
+        theme="dark"
+        setCurrentPage={setCurrentNav}
+        openModal={openModal}
+        setAboutActiveTab={setAboutActiveTab}
         currentPage="gallery"
       />
 
