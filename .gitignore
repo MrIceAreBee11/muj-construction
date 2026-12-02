@@ -1,8 +1,21 @@
-node_modules/
-build/
-dist/
-coverage/
+# next.js
+/.next/
+/out/
+
+# dependencies
+/node_modules
+
+# misc
 .DS_Store
+*.pem
 *.log
+
+# local env files
 .env*
-!.env.example
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# claude
+.claude
