@@ -1,0 +1,2468 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  /* Warna brand MUJ. Sebelumnya ditulis sebagai literal hex di ratusan tempat;
+     pakai kelas brand-* supaya ganti warna cukup di sini. */
+  /* Biru brand. Versi lama #0156c5 duduk di hue Lab 290° dengan chroma 67,6 —
+     sementara seluruh tangga permukaan di hue 275° dengan chroma 4-21. Jadi
+     tombolnya bukan cuma lebih terang; hue-nya 15° melenceng dan saturasinya
+     tiga kali lipat apa pun di sekitarnya. Itu yang membuatnya terbaca
+     menempel, bukan menyatu. Ketiganya sekarang dikunci di hue 275°.
+
+     Tiga nilai karena perannya memang tiga, dan syarat kontrasnya saling
+     berlawanan: isian butuh gelap (teks putih di atasnya), aksen teks butuh
+     terang (dibaca di atas latar gelap). Satu nilai tidak pernah bisa memenuhi
+     keduanya — dicari lewat sapuan L*, maksimum yang bisa dicapai satu nilai
+     cuma 4,36 dari syarat 4,5. */
+  --color-brand-blue: #0057a5;
+  --color-brand-blue-bright: #006bbe;
+  --color-brand-blue-ink: #4888d6;
+  --color-brand-red: #ff1e27;
+  /* Dua nada kartu. Diselaraskan ke tangga permukaan supaya kartu duduk di
+     keluarga warna yang sama dengan latarnya — sebelumnya #011328 dan #03172f
+     berdiri sendiri dengan chroma 16-19 di hue Lab 275-278, satu-dua langkah
+     di luar irama. Nilainya sengaja diambil dari tangga, bukan diketik ulang,
+     jadi menggeser tangga otomatis menggeser kartunya juga.
+
+     Keduanya duduk DI ATAS puncak tanjakan (surface-2). Percobaan pertama
+     memakai surface-2/3 dan kartunya lenyap di zona tengah halaman — terukur
+     rasio kontras 1,04 terhadap latar di belakangnya, praktis rata. Kartu
+     harus selalu lebih terang dari tanjakan di titik mana pun. */
+  --color-brand-navy: var(--color-surface-3);
+  --color-brand-navy-deep: var(--color-surface-4);
+  /* Latar footer. Dulu #050404 — hampir netral (hue 0°), jadi perbatasan
+     <main> ke <footer> adalah lompatan hue, bukan sekadar lompatan gelap.
+     Diarahkan ke langkah terdalam tangga supaya footer menyambung mulus dengan
+     ujung bawah tanjakan halaman. */
+  --color-brand-ink: var(--color-surface-0);
+
+  /* Tangga permukaan gelap — SATU keluarga warna untuk seluruh situs.
+     Sebelumnya latar antar section diambil dari tujuh nilai yang tidak
+     berhubungan: #000000, #05080f, #04101f, #011328, #0b1726, #03172f,
+     #021b4e. Hue-nya sebenarnya sudah mirip (212-222°), tapi saturasinya
+     melompat 50%-95% dan tangga terangnya tidak berurut — L* 6,9 / 8,0 / 9,6 /
+     9,8 praktis tak terbedakan, lalu meloncat ke 15,7. Yang paling merusak
+     `#000000`: hue 0°, saturasi 0%, keluarga yang sama sekali lain dari navy
+     di sebelahnya, jadi tiap perbatasan dengannya terbaca sebagai potongan.
+
+     Tangga ini dihitung di ruang LCh: hue Lab dikunci 274°, L* naik rata
+     ~2,5 per langkah, chroma ikut naik supaya navy-nya tetap pekat dan tidak
+     ada langkah yang keluar gamut sRGB. */
+  --color-surface-0: #030710;
+  --color-surface-1: #08101c;
+  --color-surface-2: #0a1626;
+  --color-surface-3: #081b31;
+  --color-surface-4: #04203c;
+
+}
+
+/* Chamfer ganda untuk tombol bergaya industrial. */
+@utility clip-chamfer {
+  clip-path: polygon(
+    12px 0%,
+    100% 0%,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    0% 100%,
+    0% 12px
+  );
+}
+
+@utility clip-chamfer-sm {
+  clip-path: polygon(
+    8px 0%,
+    100% 0%,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0% 100%,
+    0% 8px
+  );
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Lenis mengambil alih scroll saat aktif; smooth scroll native hanya dipakai
+   sebagai fallback supaya keduanya tidak saling tarik. */
+html:not(.lenis) {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-surface-0);
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+section {
+  scroll-margin-top: 96px;
+}
+
+/* Kaki hero.
+ *
+ * Dulu di sini ada peneduh setinggi 160px yang berakhir di HITAM BURAM tepat di
+ * tepi bawah hero, sementara tanjakan halaman di titik itu bernilai #040811.
+ * Jadi perbatasannya bukan cuma beda gelap — kanal biru meloncat 0 ke 17 pada
+ * satu garis lurus, dan hue-nya patah dari netral ke navy. Itu yang terbaca
+ * sangat kontras.
+ *
+ * Sekarang MEDIA-nya yang diluruhkan, bukan warna yang ditumpuk: foto, video,
+ * dan peneduhnya ikut memudar jadi transparan di kaki hero, sehingga yang
+ * terlihat di perbatasan adalah tanjakan halaman itu sendiri — di kedua sisi.
+ * Tidak ada warna yang dipatok di sini, jadi ia tetap benar berapa pun tinggi
+ * halamannya. */
+.hero__media {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+}
+
+/* Satu tanjakan warna untuk seluruh halaman.
+ *
+ * Inilah yang membuat antar section menyambung: sectionnya sendiri TIDAK
+ * mengecat latar, jadi tidak ada satu pun tepi yang bisa patah — yang terlihat
+ * cuma satu gradien panjang yang mengayun pelan dari atas ke bawah. Cara lama
+ * memberi tiap section warna solidnya sendiri, dan tiap perbatasan jadi garis.
+ *
+ * Kedalaman antar section sekarang dibuat dengan cahaya yang tepinya luruh
+ * (radial-gradient transparan), bukan dengan blok warna — cahaya tidak pernah
+ * meninggalkan garis. */
+.page-ramp {
+  background-image: linear-gradient(
+    180deg,
+    var(--color-surface-1) 0%,
+    var(--color-surface-0) 18%,
+    var(--color-surface-2) 46%,
+    var(--color-surface-1) 68%,
+    var(--color-surface-0) 88%,
+    var(--color-surface-1) 100%
+  );
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.7rem 1.3rem;
+  background: var(--color-brand-blue);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Fokus keyboard harus selalu terlihat — beberapa tombol memakai
+   bg-transparent border-none yang menghapus outline bawaan browser. */
+:focus-visible {
+  outline: 2px solid var(--color-brand-blue-ink);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #404040;
+}
+
+/* =========================================================================
+   SECTION: Empat Sektor Kerja
+   Kisi hairline + gambar potongan bangunan. Tidak memakai kartu mengambang:
+   `gap: 0` dengan border per-baris membentuk satu kisi, bukan empat kotak
+   terpisah — pembeda utama dari grid kartu generik.
+   ========================================================================= */
+
+.sectors {
+  position: relative;
+  z-index: 10;
+  padding-block: 5rem;
+}
+
+/* Judul sengaja DI LUAR grid. Waktu ia masih jadi grid item, ia memakan
+   baris pertama dan menyisakan 72px saja untuk jangkauan sticky gambar —
+   praktis tidak menempel sama sekali. Sekarang grid hanya berisi gambar dan
+   daftar, keduanya di baris yang sama, jadi area gambar setinggi daftar.
+
+   Di layar sempit ini sengaja BUKAN grid: untuk grid item, blok penampung
+   position:sticky adalah grid area-nya sendiri, yang di grid satu kolom hanya
+   setinggi elemennya. Sebagai block container, jangkauannya jadi sisa tinggi
+   .sectors__grid — termasuk daftar di bawahnya. */
+.sectors__head {
+  margin-bottom: 2.5rem;
+}
+
+.sectors__grid {
+  display: block;
+}
+
+.sectors__figure {
+  margin-bottom: 2.5rem;
+}
+
+/* Gambar menempel sepanjang grid. Jangkauannya ditentukan kotak induk, dan
+   induknya adalah grid ini — yang tingginya didikte daftar di kolom kanan.
+   Itu sebabnya gambar tidak boleh bersarang di dalam blok judul. */
+.sectors__figure {
+  position: sticky;
+  top: 5.5rem;
+  align-self: start;
+  z-index: 1;
+}
+
+/* Di layar sempit gambar dibatasi supaya tidak memakan layar; daftar tetap
+   terbaca di bawahnya sementara lapisannya berganti. */
+.sectors__figure svg {
+  max-height: 32vh;
+}
+
+@media (min-width: 1024px) {
+  /* Di desktop kembali jadi grid: daftar membentang dua baris, sehingga baris
+     kedua ikut setinggi daftar dan grid area gambar punya jangkauan sticky. */
+  .sectors__grid {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    column-gap: 4rem;
+    row-gap: 2.5rem;
+  }
+
+  .sectors__figure {
+    margin-bottom: 0;
+  }
+
+  .sectors__figure {
+    top: 7rem;
+  }
+
+  /* Jangkauan sticky = tinggi daftar − tinggi gambar. Dengan gambar 46vh
+     jangkauannya cuma ~290px sementara jarak ke baris terakhir ~440px, jadi
+     gambar lepas dan hilang ke atas sebelum baris keempat terbaca. 34vh plus
+     baris yang lebih longgar membuat jangkauannya melampaui jarak itu. */
+  .sectors__figure svg {
+    max-height: 34vh;
+  }
+}
+
+.sectors__list {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sectors__row {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr auto;
+  align-items: start;
+  gap: 1.25rem;
+  padding: 3rem 0.5rem 3rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition:
+    padding-left 0.3s var(--ease-out, cubic-bezier(0.22, 0.61, 0.36, 1)),
+    background-color 0.3s;
+}
+
+/* Baris aktif bergeser masuk, bukan berubah jadi kartu. Pergeseran padding
+   adalah cara paling murah untuk membuat baris "mengakui" pembacanya. */
+.sectors__row[data-state='active'] {
+  padding-left: 1rem;
+  background-color: rgba(255, 255, 255, 0.025);
+}
+
+.sectors__row[data-state='active']::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 2px;
+  background: var(--color-brand-blue);
+}
+
+.sectors__row {
+  position: relative;
+}
+
+/* Angka hantu: berat 200 pada opasitas rendah adalah tekstur, bukan penekanan.
+   Baru menyala saat barisnya aktif. */
+.sectors__index {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 200;
+  line-height: 0.9;
+  color: rgba(255, 255, 255, 0.16);
+  transition: color 0.3s;
+  font-variant-numeric: tabular-nums;
+}
+
+.sectors__row[data-state='active'] .sectors__index {
+  color: var(--color-brand-blue);
+}
+
+.sectors__icon {
+  margin-top: 0.4rem;
+  color: rgba(255, 255, 255, 0.2);
+  transition: color 0.3s;
+}
+
+.sectors__row[data-state='active'] .sectors__icon {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.sectors__row--link {
+  grid-template-columns: 1fr;
+  padding-block: 1.5rem;
+}
+
+/* ---- Gambar potongan bangunan ---- */
+
+.cutaway {
+  position: relative;
+  color: #ffffff;
+}
+
+.cutaway svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Semua lapisan digambar dengan stroke yang sama; yang membedakan hanya
+   opasitas dan warna saat aktif. Satu aksen, sesuai disiplin kelangkaan warna. */
+.cutaway__layer path,
+.cutaway__layer circle,
+.cutaway__layer rect {
+  stroke: currentColor;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.cutaway__layer {
+  opacity: 0.14;
+  transition: opacity 0.5s var(--ease-out, cubic-bezier(0.22, 0.61, 0.36, 1));
+}
+
+.cutaway[data-active='civil'] [data-layer='civil'],
+.cutaway[data-active='electrical'] [data-layer='electrical'],
+.cutaway[data-active='mep'] [data-layer='mep'],
+.cutaway[data-active='plumbing'] [data-layer='plumbing'] {
+  opacity: 1;
+  color: var(--color-brand-blue-ink);
+}
+
+/* Lapisan aktif menggambar ulang dirinya. pathLength="1" membuat satu nilai
+   dash bekerja untuk semua path apa pun panjang aslinya — tidak perlu
+   getTotalLength() per elemen. */
+.cutaway[data-active='civil'] [data-layer='civil'] > *,
+.cutaway[data-active='electrical'] [data-layer='electrical'] > *,
+.cutaway[data-active='mep'] [data-layer='mep'] > *,
+.cutaway[data-active='plumbing'] [data-layer='plumbing'] > * {
+  animation: cutaway-draw 0.8s var(--ease-out, cubic-bezier(0.22, 0.61, 0.36, 1)) both;
+}
+
+.cutaway [data-layer] g > * {
+  animation: inherit;
+}
+
+@keyframes cutaway-draw {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Garis potong: penanda ketinggian, memakai aksen kedua (merah brand). */
+.cutaway__cut {
+  color: var(--color-brand-red);
+  transition: transform 0.6s var(--ease-out, cubic-bezier(0.22, 0.61, 0.36, 1));
+}
+
+.cutaway__cut path {
+  stroke: currentColor;
+  fill: none;
+}
+
+.cutaway__caption {
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Isolasi lapisan tetap dipertahankan — itu informasi, bukan gerak. Yang
+     dimatikan hanya penggambaran ulang dan perpindahan garis potong. */
+  .cutaway__layer > *,
+  .cutaway [data-layer] g > * {
+    animation: none !important;
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .cutaway__cut {
+    transition: none !important;
+  }
+}
+
+/* =========================================================================
+   SECTION: Track Record
+   Spine vertikal dengan node belah ketupat dan tahun sebagai outline raksasa.
+   Sengaja TENANG: tetangganya (Sektor) digerakkan scroll, dan aturan variasi
+   melarang dua section kinetik berdampingan. Gerak di sini hanya kemunculan
+   sekali jalan; selebihnya hover.
+   ========================================================================= */
+
+.milestones {
+  position: relative;
+  z-index: 10;
+  /* Langkah latar: pita lebih gelap berpagar hairline, memutus gradien bersama
+     yang dipakai Sektor di atasnya. */
+  border-block: 1px solid rgba(255, 255, 255, 0.08);
+  /* Peredupan yang tepinya luruh, bukan pita rgba bertepi keras. Versi lama
+     memotong tanjakan halaman dengan garis lurus di atas dan bawahnya. */
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(3, 7, 16, 0.55) 22%,
+    rgba(3, 7, 16, 0.55) 78%,
+    transparent 100%
+  );
+  padding-block: 5rem;
+}
+
+.milestones__head {
+  max-width: 42rem;
+  margin-bottom: 3rem;
+}
+
+.milestones__item {
+  display: grid;
+  grid-template-columns: minmax(3.5rem, auto) 1.5rem minmax(0, 1fr);
+  align-items: start;
+  column-gap: 1.25rem;
+  padding-block: 2rem;
+
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: var(--d, 0ms);
+}
+
+.milestones__item.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Tahun ditulis outline, bukan solid — perlakuan tipografi yang tidak dipakai
+   section lain di halaman ini. Hover mengisinya. */
+.milestones__year {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4.2vw, 3.25rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.34);
+  transition:
+    color 0.35s,
+    -webkit-text-stroke-color 0.35s;
+}
+
+.milestones__item:hover .milestones__year {
+  color: var(--color-brand-blue-ink);
+  -webkit-text-stroke-color: transparent;
+}
+
+/* Kolom tengah: garis menerus + penanda. Node diberi tinggi penuh baris supaya
+   garisnya menyambung antar baris tanpa elemen spine terpisah. */
+.milestones__node {
+  position: relative;
+  align-self: stretch;
+  justify-self: center;
+  width: 100%;
+}
+
+.milestones__node::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateX(-50%);
+}
+
+/* Garis tidak boleh menjulur ke luar rangkaian: baris pertama mulai dari
+   penanda, baris terakhir berhenti di penanda. */
+.milestones__item:first-child .milestones__node::before {
+  top: 0.65rem;
+}
+
+.milestones__item:last-child .milestones__node::before {
+  bottom: calc(100% - 0.65rem);
+}
+
+/* Belah ketupat, bukan titik — motif yang sama dipakai di kicker hero dan
+   penanda misi pada project interior. Latar solid melubangi garis di baliknya. */
+.milestones__node::after {
+  content: '';
+  position: absolute;
+  top: 0.35rem;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  transform: translateX(-50%) rotate(45deg);
+  background: #05080f;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  transition:
+    border-color 0.35s,
+    background-color 0.35s;
+}
+
+.milestones__item:hover .milestones__node::after {
+  border-color: var(--color-brand-blue-bright);
+  background: var(--color-brand-blue-bright);
+}
+
+@media (max-width: 640px) {
+  .milestones__item {
+    grid-template-columns: minmax(2.75rem, auto) 1.25rem minmax(0, 1fr);
+    column-gap: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .milestones__item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* =========================================================================
+   SECTION: Showreel Proyek
+   Dua baris yang berpapasan, digerakkan SCROLL — bukan waktu. Section Klien di
+   bawahnya memakai marquee berbasis waktu; memberi keduanya perlakuan yang
+   sama akan membuat halaman terbaca sebagai satu efek yang diulang.
+   JS hanya menulis --p (0..1); amplitudo di bawah ini milik CSS.
+   ========================================================================= */
+
+.showreel {
+  --p: 0.5;
+  /* Jarak tempuh maksimum tiap baris. Rasio dx/dy ada di lib/motion.ts dan
+     di-assert check.mjs; angka di sini adalah jaraknya, bukan rasionya. */
+  --drift: 320px;
+
+  position: relative;
+  z-index: 10;
+  padding-block: 5rem;
+  overflow: hidden;
+}
+
+.showreel__head {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.showreel__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.showreel__row {
+  display: flex;
+  gap: 1.25rem;
+  width: max-content;
+  /* Diberi padding kiri supaya pada posisi awal baris sudah sejajar container,
+     lalu bebas melayang ke kiri tanpa memperlihatkan tepi kosong. */
+  padding-inline: 1.5rem;
+  will-change: transform;
+}
+
+/* (--p − 0.5) memusatkan lintasan: baris melayang ke dua arah, bukan hanya
+   satu, sehingga kartunya tidak sudah keluar bingkai saat section selesai. */
+.showreel__row[data-row='1'] {
+  transform: translate3d(calc((var(--p) - 0.5) * var(--drift) * 0.28), 0, 0);
+}
+
+.showreel__row[data-row='2'] {
+  transform: translate3d(calc((var(--p) - 0.5) * var(--drift) * -0.35), 0, 0);
+}
+
+.showreel__card {
+  flex: 0 0 auto;
+  width: 340px;
+}
+
+.showreel__frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0b0b0b;
+}
+
+.showreel__tag {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-brand-red);
+}
+
+@media (min-width: 768px) {
+  .showreel__head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .showreel__rows {
+    gap: 1.5rem;
+  }
+
+  .showreel__row {
+    gap: 1.5rem;
+    padding-inline: 4rem;
+  }
+}
+
+/* Di bawah 768px JS tidak pernah memasang listener-nya (lihat komponen), jadi
+   tidak ada transform yang bertengkar dengan strip yang bisa digeser jari. */
+@media (max-width: 767px) {
+  .showreel__rows {
+    gap: 1rem;
+  }
+
+  .showreel__row {
+    overflow-x: auto;
+    width: auto;
+    padding-inline: 1.5rem;
+    scrollbar-width: none;
+    transform: none;
+  }
+
+  .showreel__row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .showreel__card {
+    width: 70vw;
+    max-width: 280px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showreel__row {
+    transform: none !important;
+  }
+}
+
+/* =========================================================================
+   SECTION: Merek Material
+   Satu-satunya pita TERANG di halaman. Bukan selera: kedua puluh SVG logo
+   berwarna penuh dan digambar untuk latar terang (Philips #0A5DD7, Daikin
+   #08A0E3, Schneider #009B4C, Jotun #1F1B61). Di atas hitam, mark biru tua
+   dan abu-abunya hilang. Versi lama menutupinya dengan `brightness-0 invert`
+   yang membuang seluruh warna merek; di kertas, logo tampil apa adanya tanpa
+   satu pun filter.
+   ========================================================================= */
+
+.brands {
+  padding-block: 5rem;
+}
+
+/* Pita logo — satu pola, dipakai di home dan /services.
+ *
+ * Tetap gelap. Versi sebelumnya membuat SECTION-nya terang, dan itu melubangi
+ * ritme gelap halaman. Yang butuh latar terang cuma logonya, jadi yang terang
+ * cuma kartunya; pitanya sendiri tetap satu langkah dalam urutan gelap. */
+/* Tidak lagi mengecat latarnya sendiri — tanjakan halaman yang mengurus warna,
+   dan cahaya di ::after yang memberi kedalaman tanpa meninggalkan tepi. */
+.logo-band {
+  position: relative;
+  z-index: 10;
+  overflow: hidden;
+}
+
+/* Jembatan nilai. Lompatan #04101f -> #e8eef7 itu hampir 90 poin lightness;
+   tanpa perantara ia terbaca sebagai potongan, bukan perpindahan. Cahaya biru
+   di bawah kartu memberi satu anak tangga di tengah. */
+.logo-band::after {
+  content: '';
+  position: absolute;
+  inset: 30% 0 0;
+  background: radial-gradient(60% 100% at 50% 70%, rgba(1, 86, 197, 0.2), transparent 70%);
+  pointer-events: none;
+}
+
+.logo-band > * {
+  position: relative;
+  z-index: 1;
+}
+
+.brands__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.brands__rule {
+  width: 1.5rem;
+  height: 1px;
+  background: var(--color-brand-red);
+}
+
+.brands__heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.4vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.brands__note {
+  margin-top: 1rem;
+  max-width: 34rem;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.brands__heading span:hover {
+  color: var(--color-brand-blue-ink);
+}
+
+/* ---- Carousel kolom ---- */
+
+.logocar {
+  margin-top: 2.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 4.5vw, 4rem);
+  padding-inline: 1.5rem;
+}
+
+.logocar__col {
+  position: relative;
+  flex: none;
+  width: clamp(88px, 15vw, 190px);
+  height: 80px;
+  overflow: hidden;
+}
+
+.logocar__slot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logocar__slot--in {
+  animation: logo-swap-in 520ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.logocar__slot--out {
+  animation: logo-swap-out 300ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes logo-swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(14%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes logo-swap-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-22%);
+  }
+}
+
+/* Tanpa filter apa pun. Itu inti perbaikannya. */
+.logocar__img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 64px;
+  object-fit: contain;
+}
+
+@media (max-width: 767px) {
+  /* Lima kolom terlalu sempit di ponsel; tiga yang muat, sisanya
+     disembunyikan supaya logo tetap terbaca besar. */
+  .logocar__col:nth-child(n + 4) {
+    display: none;
+  }
+
+  .logocar__col {
+    width: clamp(78px, 23vw, 150px);
+    height: 64px;
+  }
+
+  .logocar {
+    padding-inline: 0.75rem;
+  }
+
+  .logocar__img {
+    max-height: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logocar__slot--in,
+  .logocar__slot--out {
+    animation: none;
+  }
+}
+
+/* Marquee logo partner. Dulu digerakkan JavaScript per frame lewat
+   react-use-measure + motion; sebagai animasi CSS murni ia berjalan di
+   compositor dan tidak membangunkan main thread sama sekali. */
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll var(--marquee-duration, 45s) linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Aksesibilitas + perangkat lemah: matikan animasi berat menyeluruh. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Aturan global di atas akan membekukan marquee di posisi akhir (-50%).
+     Matikan animasinya dan biarkan deretan logo digeser manual. */
+  .marquee {
+    overflow-x: auto;
+  }
+
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* ---- Blok revisi (halaman profil) ---- */
+
+.revlog__sheet {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.015);
+}
+
+/* Kop kolom. Tinggi baris dikunci supaya tabelnya terbaca sebagai lembar
+   cetak, bukan daftar kartu. */
+.revlog__head,
+.revlog__row {
+  display: grid;
+  grid-template-columns: 64px 96px 1fr;
+  align-items: start;
+  gap: 1.25rem;
+  padding: 1rem 1.25rem;
+}
+
+.revlog__head {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.revlog__row {
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+
+  /* Baris "diterbitkan" saat masuk layar: masuk dari kiri seperti lembar yang
+     digeser ke meja, bukan naik dari bawah — arah itu sudah dipakai reveal di
+     section lain. */
+  opacity: 0;
+  transform: translateX(-14px);
+  transition:
+    opacity 0.5s ease var(--d, 0ms),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
+}
+
+.revlog__row.is-issued {
+  opacity: 1;
+  transform: none;
+}
+
+.revlog__row:last-child {
+  border-bottom: 0;
+}
+
+/* Jarak tahun antar revisi, ditempel di garis pemisah. Dihitung dari data:
+   jeda 2021 -> 2026 memang lima tahun, dan menuliskannya apa adanya lebih
+   jujur daripada empat kartu berjarak sama. */
+.revlog__gap {
+  position: absolute;
+  top: -0.6rem;
+  left: 1.25rem;
+  padding: 0 0.4rem;
+  background: var(--color-surface-1);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-brand-red);
+}
+
+.revlog__col--rev {
+  color: var(--color-brand-blue-ink);
+}
+
+.revlog__tri {
+  display: block;
+  width: 40px;
+  height: 36px;
+  stroke: currentColor;
+  fill: currentColor;
+}
+
+.revlog__col--year {
+  padding-top: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.revlog__title {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.revlog__desc {
+  margin-top: 0.4rem;
+  max-width: 46rem;
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* Kop gambar. Di lembar asli ia memuat nama proyek dan revisi terakhir. */
+.revlog__block {
+  display: flex;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.revlog__field {
+  flex: 1;
+  padding: 0.85rem 1.25rem;
+}
+
+.revlog__field--last {
+  flex: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  min-width: 11rem;
+}
+
+.revlog__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.revlog__value {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.revlog__value--count {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  color: var(--color-brand-blue-ink);
+  /* Angka selebar sama supaya penghitungnya tidak menggeser tata letak. */
+  font-variant-numeric: tabular-nums;
+}
+
+.revlog__of {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+@media (max-width: 767px) {
+  /* Tiga kolom terlalu sempit di ponsel: segitiga dan tahun naik jadi satu
+     baris kepala, uraiannya melebar penuh di bawahnya. */
+  .revlog__head {
+    display: none;
+  }
+
+  .revlog__row {
+    grid-template-columns: 40px 1fr;
+    gap: 0.75rem 1rem;
+  }
+
+  .revlog__col--year {
+    padding-top: 0.5rem;
+  }
+
+  .revlog__row > .revlog__col:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .revlog__block {
+    flex-direction: column;
+  }
+
+  .revlog__field--last {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revlog__row {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---- Visi / Misi / Nilai (halaman profil) ---- */
+
+.principles {
+  display: grid;
+  gap: 3.5rem;
+}
+
+/* Pernyataan, bukan kartu. Lebar baris dibatasi `ch` supaya tetap di rentang
+   terbaca berapa pun lebar layarnya — versi lama menyerahkan lebarnya ke grid
+   dan di 1500px hasilnya 15 karakter per baris. */
+.principles__statements {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 900px) {
+  .principles__statements {
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5rem;
+  }
+
+  /* Satu-satunya perabot di blok ini: garis rambut pemisah. */
+  .principles__statements > * + * {
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    padding-left: 3.5rem;
+  }
+}
+
+.statement__label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-brand-blue-ink);
+}
+
+.statement__text {
+  margin-top: 0.9rem;
+  max-width: 62ch;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ---- Papan rambu wajib ---- */
+
+.board {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.015);
+}
+
+/* Pita arsir miring di tepi atas — penanda papan teknis di lapangan. */
+.board__stripe {
+  display: block;
+  height: 6px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-brand-blue) 0 6px,
+    transparent 6px 12px
+  );
+  opacity: 0.55;
+}
+
+.board__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.board__title {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.board__mandate {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-brand-red);
+}
+
+/* Satu papan yang dibagi garis, bukan enam kartu. Karena itu selnya tidak
+   punya bingkai sendiri — hanya garis pemisah di kanan dan bawah. */
+.board__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.board__item {
+  padding: 1.5rem 1.25rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.board__grid > .board__item:nth-child(3n) {
+  border-right: 0;
+}
+
+.board__grid > .board__item:nth-last-child(-n + 3) {
+  border-bottom: 0;
+}
+
+/* Rambu wajib: cakram biru pekat, glif putih. Di ISO 7010 bentuk inilah yang
+   berarti "harus dilakukan" — satu-satunya lingkaran di situs yang isinya
+   persegi semua. */
+.board__sign {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-brand-blue);
+  color: #fff;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.board__item:hover .board__sign {
+  background: var(--color-brand-blue-bright);
+  transform: scale(1.08);
+}
+
+.board__name {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.board__note {
+  margin-top: 0.45rem;
+  max-width: 34ch;
+  font-size: 0.75rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+@media (max-width: 900px) {
+  .board__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .board__grid > .board__item:nth-child(3n) {
+    border-right: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .board__grid > .board__item:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .board__grid > .board__item:nth-last-child(-n + 3) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .board__grid > .board__item:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .board__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .board__grid > .board__item {
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .board__grid > .board__item:last-child {
+    border-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board__sign {
+    transition: none;
+  }
+}
+
+/* ---- Galeri: lembar kontak ---- */
+
+.sheet__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sheet__filter {
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.sheet__filter:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.sheet__filter.is-on {
+  background: var(--color-brand-blue);
+  border-color: var(--color-brand-blue);
+  color: #fff;
+}
+
+.sheet__count {
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.sheet {
+  margin-top: 2.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Satu proyek = satu gulungan film: anotasi di margin, bingkainya di sebelah. */
+.sheet__roll {
+  display: grid;
+  gap: 1.25rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+@media (min-width: 900px) {
+  .sheet__roll {
+    grid-template-columns: 15rem 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+}
+
+.sheet__index {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.16);
+}
+
+.sheet__project {
+  margin-top: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.sheet__place {
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.sheet__cat {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-brand-blue-ink);
+}
+
+/* Bingkai berhimpit, dipisah garis rambut — bukan kartu berjarak. Itu yang
+   membuatnya terbaca sebagai satu lembar, bukan tumpukan kartu. */
+.sheet__frames {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sheet__frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-surface-1);
+}
+
+.sheet__img {
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sheet__frame:hover .sheet__img {
+  transform: scale(1.04);
+}
+
+/* Nama area muncul hanya saat disentuh kursor. Isinya dari data proyek
+   (subProjects[].location), bukan judul karangan per foto. */
+.sheet__tag {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.7rem;
+  background: linear-gradient(to top, rgba(3, 7, 16, 0.92), transparent);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.sheet__frame:hover .sheet__tag,
+.sheet__frame:focus-within .sheet__tag {
+  opacity: 1;
+  transform: none;
+}
+
+.sheet__shot {
+  color: var(--color-brand-blue-ink);
+}
+
+@media (max-width: 899px) {
+  .sheet__index {
+    font-size: 1.125rem;
+  }
+}
+
+@media (max-width: 560px) {
+  /* Tiga bingkai terlalu sempit di ponsel: yang ketiga turun ke baris kedua
+     dan melebar, jadi tidak ada foto yang mengecil sampai tak terbaca. */
+  .sheet__frames {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sheet__frames > .sheet__frame:nth-child(3) {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+  }
+
+  /* Sentuh tidak punya hover, jadi labelnya ditampilkan permanen. */
+  .sheet__tag {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet__img,
+  .sheet__tag {
+    transition: none;
+  }
+
+  .sheet__frame:hover .sheet__img {
+    transform: none;
+  }
+}
+
+/* ---- FAQ: manual berklausa ---- */
+
+.manual {
+  max-width: 54rem;
+}
+
+.manual__search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.manual__icon {
+  margin-inline: 0.9rem 0;
+  color: rgba(255, 255, 255, 0.35);
+  flex: none;
+}
+
+.manual__input {
+  flex: 1;
+  padding: 0.85rem 0.9rem;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font-size: 0.875rem;
+  color: #fff;
+}
+
+.manual__input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* Silang bawaan Safari/Chrome pada input[type=search] ditiadakan; tombolnya
+   sendiri sudah disediakan supaya bisa diberi label yang benar. */
+.manual__input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.manual__clear {
+  display: grid;
+  place-items: center;
+  margin-inline-end: 0.6rem;
+  padding: 0.35rem;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.manual__clear:hover {
+  color: #fff;
+}
+
+.manual__count {
+  margin-top: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.manual__empty {
+  margin-top: 2.5rem;
+  padding: 2rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.manual__chapter {
+  margin-top: 3.5rem;
+}
+
+.manual__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.manual__no {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.16);
+}
+
+.manual__title {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* Klausa: nomor di margin kiri, seperti pasal di dokumen teknis. Jawabannya
+   selalu terbuka — tidak ada yang perlu diklik untuk dibaca. */
+.manual__clause {
+  position: relative;
+  padding: 1.5rem 0 1.5rem 4.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.manual__list > .manual__clause:last-child {
+  border-bottom: 0;
+}
+
+.manual__ref {
+  position: absolute;
+  top: 1.55rem;
+  left: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--color-brand-blue-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.manual__q {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #fff;
+}
+
+.manual__a {
+  margin-top: 0.5rem;
+  max-width: 62ch;
+  font-size: 0.875rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+/* Bab alur kerja memang sebuah urutan, jadi digambar sebagai urutan: satu
+   garis menyambung lewat nomor klausanya. */
+.manual__list--steps > .manual__clause::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1.05rem;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.manual__list--steps > .manual__clause:first-child::before {
+  top: 1.55rem;
+}
+
+.manual__list--steps > .manual__clause:last-child::before {
+  bottom: auto;
+  height: 1.55rem;
+}
+
+.manual__list--steps > .manual__clause::after {
+  content: '';
+  position: absolute;
+  top: 1.6rem;
+  left: 0.75rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-brand-blue);
+  outline: 3px solid var(--color-surface-0);
+}
+
+.manual__list--steps > .manual__clause > .manual__ref {
+  left: 1.9rem;
+}
+
+.manual__list--steps > .manual__clause {
+  padding-left: 4.25rem;
+}
+
+@media (max-width: 640px) {
+  .manual__clause {
+    padding-left: 0;
+    padding-top: 2.1rem;
+  }
+
+  .manual__ref {
+    top: 1.35rem;
+  }
+
+  /* Di ponsel garis urutannya dilepas: ruang kiri dipakai teks, bukan ornamen. */
+  .manual__list--steps > .manual__clause::before,
+  .manual__list--steps > .manual__clause::after {
+    display: none;
+  }
+
+  .manual__list--steps > .manual__clause,
+  .manual__list--steps > .manual__clause > .manual__ref {
+    padding-left: 0;
+    left: 0;
+  }
+}
+
+/* ---- Perbandingan faktor biaya (halaman layanan) ---- */
+
+.compare {
+  display: grid;
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+@media (min-width: 820px) {
+  /* Lebar kolomnya sengaja tidak sama. Kolom kiri cukup sempit untuk menampung
+     satu barisnya, dan itu sudah separuh dari pesannya. */
+  .compare {
+    grid-template-columns: 1fr 1.9fr;
+  }
+}
+
+.compare__side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.4rem;
+  background: var(--color-surface-1);
+}
+
+.compare__side--full {
+  background: var(--color-surface-2);
+}
+
+.compare__head {
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.compare__label {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.compare__label--on {
+  color: #fff;
+}
+
+.compare__sub {
+  margin-top: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.compare__items {
+  margin-top: 1.1rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.compare__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.compare__item--on {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.compare__mark {
+  margin-top: 0.2rem;
+  flex: none;
+}
+
+.compare__mark--off {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.compare__mark--on {
+  color: var(--color-brand-blue-ink);
+}
+
+/* Arsir miring mengisi sisa ruang kolom kiri — penanda baku di gambar kerja
+   untuk area di luar lingkup. Tanpa ini kekosongannya terbaca seperti tata
+   letak yang rusak, bukan seperti maksud. */
+.compare__void {
+  flex: 1;
+  min-height: 4.5rem;
+  margin-top: 1.1rem;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.05) 0 1px,
+    transparent 1px 9px
+  );
+}
+
+.compare__count {
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.compare__count--on {
+  color: var(--color-brand-blue-ink);
+}
+
+@media (max-width: 819px) {
+  /* Ditumpuk di layar sempit, jadi arsirnya tidak perlu — tidak ada sisa ruang
+     yang harus dijelaskan. */
+  .compare__void {
+    display: none;
+  }
+}
+
+/* ---- Divisi pekerjaan (halaman layanan) ---- */
+
+.divs__block {
+  padding-block: 3rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.divs__block:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.divs__head {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 900px) {
+  .divs__head {
+    grid-template-columns: 7rem 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.divs__mark {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+/* Angka divisi digambar sebagai garis luar, bukan blok pekat: ia penanda
+   posisi, bukan sesuatu yang harus dibaca lebih dulu daripada namanya. */
+.divs__num {
+  font-family: var(--font-mono);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.28);
+}
+
+.divs__icon {
+  color: var(--color-brand-blue-ink);
+  flex: none;
+}
+
+.divs__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.4vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.divs__desc {
+  margin-top: 0.6rem;
+  max-width: 54ch;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.divs__count {
+  margin-top: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.32);
+}
+
+/* Lingkup menggantung di bawah divisinya, dipisah garis rambut — tanpa kotak.
+   Empat kartu identik yang diulang itu yang dulu membuatnya terasa datar. */
+.divs__scope {
+  margin-top: 2rem;
+}
+
+@media (min-width: 900px) {
+  .divs__scope {
+    margin-left: 9.5rem;
+  }
+}
+
+.divs__item {
+  display: grid;
+  gap: 0.5rem 2.5rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+@media (min-width: 720px) {
+  .divs__item {
+    grid-template-columns: 16rem 1fr;
+    align-items: start;
+  }
+}
+
+.divs__itemName {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.divs__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.divs__tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Titik pemisah antar tag, bukan chip berbingkai: tiga kotak kecil per baris
+   dikalikan sepuluh lingkup menjadi tiga puluh kotak yang tidak menambah apa
+   pun selain kebisingan. */
+.divs__tag + .divs__tag::before {
+  content: ' b7';
+  margin-right: 0.35rem;
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.divs__itemDesc {
+  max-width: 62ch;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* ---- Alur kerja (halaman layanan) ---- */
+
+.run {
+  display: grid;
+  gap: 0;
+}
+
+.run__node {
+  display: contents;
+}
+
+.run__stage {
+  padding: 1.5rem 0;
+}
+
+.run__step {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--color-brand-blue-ink);
+}
+
+.run__name {
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.run__desc {
+  margin-top: 0.6rem;
+  max-width: 46ch;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+/* Pemisah antar tahap. Sebelumnya di sini ada label "GERBANG" dan simbol katup
+   P&ID — keduanya kosakata perancang, bukan kosakata pembaca, dan dibuang.
+   Kalimatnya sudah lengkap sendiri; palang merah cuma menandai bahwa ada yang
+   berhenti di titik ini. */
+.run__stop {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding-block: 1.5rem;
+}
+
+.run__bar {
+  flex: none;
+  width: 3px;
+  align-self: stretch;
+  min-height: 2.5rem;
+  background: var(--color-brand-red);
+}
+
+.run__rule {
+  max-width: 24ch;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+@media (min-width: 1000px) {
+  /* Mendatar: tiga tahap berselang dua pemisah. `display: contents` pada
+     pembungkus <li> membuat tahap dan pemisahnya jadi anak langsung grid,
+     sehingga urutannya tetap benar secara semantik tanpa kotak tambahan. */
+  .run {
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    align-items: stretch;
+    column-gap: 2rem;
+  }
+
+  .run__stage,
+  .run__stop {
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .run__stop {
+    max-width: 14rem;
+  }
+}
+
+@media (max-width: 999px) {
+  .run__stage {
+    padding-block: 1.25rem;
+  }
+
+  .run__rule {
+    max-width: 38ch;
+  }
+}
+
+/* ---- Daftar kerja (halaman proyek) ---- */
+
+.reg__top {
+  padding-block: 2rem 2.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.reg__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-brand-blue-ink);
+}
+
+.reg__title {
+  margin-top: 0.6rem;
+  /* Judulnya memuat 
+; dipatahkan lewat CSS supaya komponennya tidak perlu
+     memecah string sendiri. */
+  white-space: pre-line;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4.5vw, 3rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.reg__reach {
+  margin-top: 0.8rem;
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.reg__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+}
+
+.reg__filter {
+  cursor: pointer;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.reg__filter:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.reg__filter.is-on {
+  background: var(--color-brand-blue);
+  border-color: var(--color-brand-blue);
+  color: #fff;
+}
+
+.reg__count {
+  margin-top: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.32);
+}
+
+/* ---- Pulau ---- */
+
+.reg__island {
+  margin-top: 3rem;
+}
+
+.reg__islandHead {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.reg__islandName {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  /* Nama pulau digambar sebagai garis luar: ia penanda wilayah, bukan judul
+     yang harus dibaca lebih dulu daripada nama proyeknya. */
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.35);
+}
+
+.reg__islandCount {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-brand-red);
+}
+
+/* ---- Kota ---- */
+
+.reg__city {
+  margin-top: 1.5rem;
+}
+
+.reg__cityName {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.reg__cityCount {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* ---- Baris proyek ---- */
+
+.reg__row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background-color 0.25s ease;
+}
+
+@media (min-width: 820px) {
+  .reg__row {
+    grid-template-columns: 96px 1fr 10rem;
+    gap: 1.5rem;
+  }
+}
+
+.reg__row:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.reg__plate {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-surface-2);
+}
+
+.reg__img {
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reg__row:hover .reg__img {
+  transform: scale(1.06);
+}
+
+.reg__body {
+  min-width: 0;
+}
+
+.reg__name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* Fakta lingkup dipisah titik, bukan chip. Tiga chip dikali dua puluh proyek
+   itu enam puluh kotak kecil yang tidak menambah apa pun. */
+.reg__specs {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.reg__spec + .reg__spec::before {
+  content: ' b7';
+  margin-inline: 0.4rem;
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.reg__cat {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-brand-blue-ink);
+}
+
+@media (max-width: 819px) {
+  .reg__cat {
+    grid-column: 2;
+    margin-top: 0.35rem;
+  }
+}
+
+/* ---- Form penawaran (halaman kontak) ---- */
+
+/* Kartunya satu langkah lebih terang dari tanjakan halaman, isiannya satu
+   langkah lebih gelap dari kartunya. Versi lama menaruh isian `brand-navy/60`
+   di atas kartu `brand-navy-deep` — keduanya nyaris senilai, jadi kotak isian
+   tidak terbaca sebagai kotak isian. Isian harus terlihat CEKUNG. */
+.enq {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--color-surface-3);
+}
+
+@media (min-width: 768px) {
+  .enq {
+    padding: 2.5rem;
+  }
+}
+
+.enq__head {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.enq__heading {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.enq__intro {
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.enq__label {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.enq__labelText {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.enq__field {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: var(--color-surface-0);
+  font-size: 0.875rem;
+  color: #fff;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.enq__field::placeholder {
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.enq__field:focus {
+  outline: none;
+  border-color: var(--color-brand-blue-ink);
+  /* Cincin, bukan sekadar ganti warna garis: pada garis setipis 1px perubahan
+     warna saja mudah terlewat. */
+  box-shadow: 0 0 0 2px rgba(72, 136, 214, 0.28);
+}
+
+.enq__field--area {
+  resize: vertical;
+  min-height: 8rem;
+  line-height: 1.7;
+}
+
+/* Daftar pilihan digambar sistem operasi, jadi warnanya disetel eksplisit —
+   kalau tidak, beberapa browser memakai putih bawaan. */
+.enq__option {
+  background: var(--color-surface-1);
+  color: #fff;
+}
+
+.enq__submit {
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 1rem;
+  border: 0;
+  background: var(--color-brand-blue);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  transition: background-color 0.25s ease;
+}
+
+.enq__submit:hover {
+  background: var(--color-brand-blue-bright);
+}
+
+.enq__note {
+  font-size: 0.6875rem;
+  line-height: 1.6;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+/* ---- Keadaan terkirim ---- */
+
+.enq--done {
+  justify-items: center;
+  text-align: center;
+  padding-block: 4rem;
+}
+
+.enq__tick {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  border: 1px solid rgba(72, 136, 214, 0.45);
+  background: rgba(72, 136, 214, 0.12);
+  color: var(--color-brand-blue-ink);
+}
+
+.enq__sentBody {
+  max-width: 24rem;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.enq__sentName {
+  font-weight: 700;
+  color: #fff;
+}
+
+.enq__submit--again {
+  width: auto;
+  padding-inline: 2rem;
+}
