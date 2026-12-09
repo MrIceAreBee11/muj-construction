@@ -301,9 +301,6 @@ export const id = {
     contactUs: 'Kontak',
     workingHours: 'Jam Kerja',
     allServices: 'Semua layanan',
-    operationalLines: 'Nomor operasional',
-    replyWithin: 'Kami balas dalam 24 jam',
-    visitOffice: 'Kunjungi kantor',
     closedNote: 'Tutup pada hari Minggu dan hari libur nasional.',
     hours: [
       { days: 'Senin – Jumat', time: '09.00 – 17.00' },
@@ -311,6 +308,11 @@ export const id = {
     ],
     /* Sama seperti slogan hero: dibiarkan berbahasa Inggris di kedua versi. */
     motto: ['Build', 'Engineer', 'Deliver'],
+    phoneLabel: 'Telepon',
+    emailLabel: 'Email',
+    addressLabel: 'Alamat kantor',
+    emailRoles: { operational: 'Email operasional', company: 'Email perusahaan' },
+    viewOnMaps: 'Lihat di Google Maps',
     followUs: 'Ikuti kami',
     bannerHeading: 'Ada proyek yang mau dibangun?',
     bannerBody: 'Kirim lingkup kerjanya, tim kami tindak lanjuti dengan jadwal survei.',

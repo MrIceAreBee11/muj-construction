@@ -43,7 +43,7 @@ export function organizationJsonLd(locale: Locale) {
     slogan: siteConfig.slogan,
     foundingDate: siteConfig.foundedDate,
     telephone: siteConfig.phones[0],
-    email: siteConfig.emails[0],
+    email: siteConfig.emails[0].address,
     address: postalAddress,
     hasMap: siteConfig.address.mapsUrl,
     areaServed,

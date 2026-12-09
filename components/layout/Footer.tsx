@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Calendar, Clock, Compass, Instagram, Layers, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, Calendar, Clock, Compass, Instagram, Layers, Mail, MapPin, Phone } from 'lucide-react';
 import { Logo } from '@/components/Logo';
 import { FooterCta } from '@/components/layout/FooterCta';
 import { navItems } from '@/lib/data/navigation';
@@ -8,6 +8,7 @@ import type { Locale } from '@/lib/i18n/config';
 import type { Dictionary } from '@/lib/i18n/dictionary';
 import { href } from '@/lib/i18n/routes';
 import { siteConfig } from '@/lib/site.config';
+import { cn } from '@/lib/utils';
 import { t } from '@/lib/i18n/localized';
 
 const { address, emails, phones, socials } = siteConfig;
@@ -30,7 +31,7 @@ export function Footer({ locale, dict }: FooterProps) {
 
   return (
     <footer className="w-full bg-brand-ink font-sans text-white">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 pt-12 pb-10 md:grid-cols-2 md:px-16 lg:grid-cols-5 lg:gap-6">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 pt-12 pb-10 md:grid-cols-2 md:px-16 lg:grid-cols-[1.1fr_0.9fr_0.95fr_1.4fr_0.95fr] lg:gap-6">
         <div className="flex flex-col items-start border-white/5 lg:border-r lg:pr-4">
           <Logo href={href(locale, 'home')} />
           <p className="mt-4 max-w-xs text-xs leading-relaxed text-gray-300">{f.blurb}</p>
@@ -81,40 +82,57 @@ export function Footer({ locale, dict }: FooterProps) {
           <FooterLink href={href(locale, 'services')}>{f.allServices}</FooterLink>
         </FooterColumn>
 
-        <FooterColumn title={f.contactUs} icon={<Mail size={11} className="stroke-[3px]" />} accent="red">
-          <ContactRow icon={<Phone size={12} className="stroke-[2.5px]" />} note={f.operationalLines}>
+        {/* Kolom paling lebar di grid: isinya teks panjang (email, alamat), bukan
+            daftar tautan pendek seperti dua kolom di kirinya. */}
+        <FooterColumn
+          title={f.contactUs}
+          icon={<Mail size={11} className="stroke-[3px]" />}
+          accent="red"
+          bodyClassName="gap-[22px]"
+        >
+          <ContactItem icon={<Phone size={18} strokeWidth={1.75} />} label={f.phoneLabel}>
             {phones.map((phone) => (
-              <a
-                key={phone}
-                href={telHref(phone)}
-                className="block text-xs leading-tight font-bold text-white hover:text-blue-400"
-              >
+              <a key={phone} href={telHref(phone)} className="footer-contact__value">
                 {phone}
               </a>
             ))}
-          </ContactRow>
+          </ContactItem>
 
-          <ContactRow icon={<Mail size={12} className="stroke-[2.5px]" />} note={f.replyWithin}>
+          {/* Tautan berlabel, bukan alamat mentah: alamat panjang dulu patah di
+              tengah kata di kolom sempit. Alamatnya tetap terbaca lewat title
+              (hover) dan aria-label (pembaca layar). */}
+          <ContactItem icon={<Mail size={18} strokeWidth={1.75} />} label={f.emailLabel}>
             {emails.map((email) => (
               <a
-                key={email}
-                href={`mailto:${email}`}
-                className="block text-[11px] leading-tight font-bold break-all text-white hover:text-blue-400"
+                key={email.address}
+                href={`mailto:${email.address}`}
+                title={email.address}
+                aria-label={`${f.emailRoles[email.role]}: ${email.address}`}
+                className="footer-contact__value footer-contact__link"
               >
-                {email}
+                {f.emailRoles[email.role]}
+                <ArrowUpRight size={13} aria-hidden="true" className="footer-contact__arrow" />
               </a>
             ))}
-          </ContactRow>
+          </ContactItem>
 
-          <ContactRow icon={<MapPin size={12} className="stroke-[2.5px]" />} note={f.visitOffice}>
-            <address className="text-xs leading-relaxed font-bold text-white not-italic">
-              {address.street}
-              <br />
-              {address.locality}
-              <br />
-              {address.region}
+          <ContactItem icon={<MapPin size={18} strokeWidth={1.75} />} label={f.addressLabel}>
+            <address className="not-italic">
+              <span className="footer-contact__value block">{address.estate}</span>
+              <span className="footer-contact__detail block">
+                {address.block}, {address.locality}, {address.region}.
+              </span>
             </address>
-          </ContactRow>
+            <a
+              href={address.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-contact__maps"
+            >
+              {f.viewOnMaps}
+              <ArrowUpRight size={12} aria-hidden="true" />
+            </a>
+          </ContactItem>
         </FooterColumn>
 
         <div className="flex flex-col items-start lg:pl-4">
@@ -188,17 +206,19 @@ function FooterColumn({
   title,
   icon,
   accent,
+  bodyClassName,
   children,
 }: {
   title: string;
   icon: React.ReactNode;
   accent: Accent;
+  bodyClassName?: string;
   children: React.ReactNode;
 }) {
   return (
     <div className="flex flex-col items-start border-white/5 lg:border-r lg:px-4">
       <ColumnHeading title={title} icon={icon} accent={accent} />
-      <div className="flex w-full flex-col gap-3 text-xs">{children}</div>
+      <div className={cn('flex w-full flex-col gap-3 text-xs', bodyClassName)}>{children}</div>
     </div>
   );
 }
@@ -217,23 +237,27 @@ function FooterLink({ href: target, children }: { href: string; children: React.
   );
 }
 
-function ContactRow({
+/* Satu kelompok kontak: ikon garis tanpa lingkaran, label redup di atas,
+   isinya di bawah. Versi lama memasang ikon di lingkaran biru pekat dan
+   catatan kecil di bawah tiap isi ("Nomor operasional", "Kunjungi kantor") —
+   label di atas lebih cepat dipindai, dan catatan itu tidak menambah apa pun. */
+function ContactItem({
   icon,
-  note,
+  label,
   children,
 }: {
   icon: React.ReactNode;
-  note: string;
+  label: string;
   children: React.ReactNode;
 }) {
   return (
     <div className="flex w-full items-start gap-3">
-      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-blue text-white shadow-md">
+      <span aria-hidden="true" className="mt-px shrink-0 text-brand-blue-ink">
         {icon}
       </span>
       <div className="flex min-w-0 flex-col gap-1">
+        <span className="footer-contact__label">{label}</span>
         {children}
-        <span className="text-[10px] text-gray-400">{note}</span>
       </div>
     </div>
   );

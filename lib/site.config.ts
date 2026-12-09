@@ -49,6 +49,9 @@ export const ALLOW_INDEXING =
    karena wa.me menolak format bertanda hubung. */
 export const WA_NUMBER = process.env.NEXT_PUBLIC_WA_NUMBER || '6281380025751';
 
+const ESTATE = 'Mediterania Regency Cikunir';
+const BLOCK = 'Blok C104-105';
+
 export const siteConfig = {
   name: 'MUJ Construction',
   legalName: 'PT. Multitech Utama Jaya',
@@ -57,9 +60,20 @@ export const siteConfig = {
   foundedDate: '2019-11-17',
   ogImage: `${SITE_URL}/brand/MUJ_trans_logo.png`,
   phones: ['+62 813-8002-5751'],
-  emails: ['multitech.utmjaya@gmail.com', 'maulinda@multitechutamajaya.com'],
+  /* Tiap email diberi peran, bukan sekadar urutan: footer menampilkannya sebagai
+     tautan berlabel ("Email operasional"), dan labelnya diambil dari kamus
+     menurut peran ini — jadi menukar urutan tidak menukar labelnya. */
+  emails: [
+    { address: 'multitech.utmjaya@gmail.com', role: 'operational' },
+    { address: 'maulinda@multitechutamajaya.com', role: 'company' },
+  ] as { address: string; role: 'operational' | 'company' }[],
   address: {
-    street: 'Mediterania Regency Cikunir Blok C104-105',
+    /* Nama kompleks dan bloknya disimpan terpisah supaya footer bisa
+       menebalkan nama kompleks saja; `street` utuh tetap dipakai JSON-LD dan
+       halaman Kontak. */
+    estate: ESTATE,
+    block: BLOCK,
+    street: `${ESTATE} ${BLOCK}`,
     locality: 'Jakamulya, Bekasi Selatan',
     region: 'Kota Bekasi, Jawa Barat',
     country: 'ID',

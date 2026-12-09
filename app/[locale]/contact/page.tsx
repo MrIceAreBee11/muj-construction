@@ -84,11 +84,11 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
             <ContactBlock icon={<Mail size={22} />} label={c.emailLabel}>
               {emails.map((email) => (
                 <a
-                  key={email}
-                  href={`mailto:${email}`}
+                  key={email.address}
+                  href={`mailto:${email.address}`}
                   className="block text-xs font-bold break-all text-brand-blue transition-colors hover:text-brand-red sm:text-sm"
                 >
-                  {email}
+                  {email.address}
                 </a>
               ))}
             </ContactBlock>
