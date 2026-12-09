@@ -47,7 +47,7 @@ export const ALLOW_INDEXING =
 
 /* Nomor operasional pertama sekaligus kanal WhatsApp. Disimpan tanpa tanda baca
    karena wa.me menolak format bertanda hubung. */
-export const WA_NUMBER = process.env.NEXT_PUBLIC_WA_NUMBER || '6281387135358';
+export const WA_NUMBER = process.env.NEXT_PUBLIC_WA_NUMBER || '6281380025751';
 
 export const siteConfig = {
   name: 'MUJ Construction',
@@ -56,8 +56,8 @@ export const siteConfig = {
   foundedYear: '2019',
   foundedDate: '2019-11-17',
   ogImage: `${SITE_URL}/brand/MUJ_trans_logo.png`,
-  phones: ['+62 813-8713-5358', '+62 813-8032-2095'],
-  emails: ['engineering.design@multitechutamajaya.com', 'fernandysaiza1980@gmail.com'],
+  phones: ['+62 813-8002-5751'],
+  emails: ['multitech.utmjaya@gmail.com', 'maulinda@multitechutamajaya.com'],
   address: {
     street: 'Mediterania Regency Cikunir Blok C104-105',
     locality: 'Jakamulya, Bekasi Selatan',
@@ -68,9 +68,12 @@ export const siteConfig = {
     embedUrl:
       'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.9756741266324!2d106.9578319252064!3d-6.266929496202921!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e698d98335b3933%3A0x5ba7a777a08595ca!2sMediterania%20Regency%20Cikunir%2C%20Jl%20Chrysan%20III!5e0!3m2!1sid!2sid!4v1783052548250!5m2!1sid!2sid',
   },
-  /* Kosong sampai MUJ mengirim URL akun resminya. Baris social di footer tidak
-     dirender selama array ini kosong — sebelumnya keempat ikon href="#". */
-  socials: [] as { label: string; href: string }[],
+  /* Akun resmi saja. Blok "Ikuti kami" di footer tidak dirender selama array
+     ini kosong — versi lama memajang empat ikon dengan href="#".
+     URL disimpan tanpa parameter pelacak bagikan (?bqrl=...) dari aplikasi. */
+  socials: [
+    { label: 'Instagram', href: 'https://www.instagram.com/multitechutamajaya/' },
+  ] as { label: string; href: string }[],
 } as const;
 
 /**

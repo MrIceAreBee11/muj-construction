@@ -69,7 +69,7 @@ npm run dev
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | domain Vercel (saat di Vercel), selain itu `https://multitechutamajaya.com` | Basis URL untuk canonical, Open Graph, sitemap, dan JSON-LD |
 | `NEXT_PUBLIC_ALLOW_INDEXING` | otomatis: mati di Vercel, hidup di tempat lain | Paksa dengan `true`/`false` kalau perlu |
-| `NEXT_PUBLIC_WA_NUMBER` | `6281387135358` | Nomor tujuan form, digit tanpa tanda baca |
+| `NEXT_PUBLIC_WA_NUMBER` | `6281380025751` | Nomor tujuan form, digit tanpa tanda baca |
 
 ## Deploy
 
