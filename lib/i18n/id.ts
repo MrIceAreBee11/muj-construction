@@ -311,6 +311,7 @@ export const id = {
     ],
     /* Sama seperti slogan hero: dibiarkan berbahasa Inggris di kedua versi. */
     motto: ['Build', 'Engineer', 'Deliver'],
+    followUs: 'Ikuti kami',
     bannerHeading: 'Ada proyek yang mau dibangun?',
     bannerBody: 'Kirim lingkup kerjanya, tim kami tindak lanjuti dengan jadwal survei.',
     bannerCta: 'Chat WhatsApp',

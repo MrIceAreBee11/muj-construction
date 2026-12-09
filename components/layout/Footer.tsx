@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Calendar, Clock, Compass, Layers, Mail, MapPin, Phone } from 'lucide-react';
+import { Calendar, Clock, Compass, Instagram, Layers, Mail, MapPin, Phone } from 'lucide-react';
 import { Logo } from '@/components/Logo';
 import { FooterCta } from '@/components/layout/FooterCta';
 import { navItems } from '@/lib/data/navigation';
@@ -42,6 +42,26 @@ export function Footer({ locale, dict }: FooterProps) {
               </span>
             ))}
           </div>
+
+          {socials.length > 0 && (
+            <div className="mt-6">
+              <p className="text-[10px] font-bold tracking-widest text-gray-400 uppercase">{f.followUs}</p>
+              <div className="mt-2.5 flex items-center gap-2">
+                {socials.map((social) => (
+                  <a
+                    key={social.href}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${social.label} ${siteConfig.name}`}
+                    className="flex h-9 w-9 items-center justify-center rounded-md border border-white/10 bg-white/5 text-gray-300 transition-colors hover:border-brand-blue-ink hover:text-white"
+                  >
+                    <SocialIcon label={social.label} />
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
         <FooterColumn title={f.quickLinks} icon={<Compass size={11} className="stroke-[3px]" />} accent="red">
@@ -146,21 +166,6 @@ export function Footer({ locale, dict }: FooterProps) {
           <p>
             &copy; {new Date().getFullYear()} {siteConfig.legalName}. {f.rights}
           </p>
-          {socials.length > 0 && (
-            <div className="flex items-center gap-4">
-              {socials.map((social) => (
-                <a
-                  key={social.href}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition-colors hover:text-white"
-                >
-                  {social.label}
-                </a>
-              ))}
-            </div>
-          )}
         </div>
       </div>
     </footer>
@@ -233,3 +238,11 @@ function ContactRow({
     </div>
   );
 }
+
+/* Ikon per platform. Platform yang belum dikenal jatuh ke huruf pertamanya,
+   supaya menambah akun baru di site.config tidak pernah merusak footer. */
+function SocialIcon({ label }: { label: string }) {
+  if (label === 'Instagram') return <Instagram size={16} strokeWidth={1.8} aria-hidden="true" />;
+  return <span aria-hidden="true" className="text-xs font-bold">{label[0]}</span>;
+}
+

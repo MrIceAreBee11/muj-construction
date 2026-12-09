@@ -302,6 +302,7 @@ export const en: Dictionary = {
       { days: 'Saturday', time: '08:00 – 12:00' },
     ],
     motto: ['Build', 'Engineer', 'Deliver'],
+    followUs: 'Follow us',
     bannerHeading: 'Got a project to build?',
     bannerBody: 'Send us the scope and our team will follow up with a survey date.',
     bannerCta: 'Chat on WhatsApp',
