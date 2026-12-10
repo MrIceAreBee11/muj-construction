@@ -75,7 +75,7 @@ export async function generateMetadata({
       description: dict.home.metaDescription,
       images: [siteConfig.ogImage],
     },
-    icons: { icon: '/brand/MUJ_trans_logo.png' },
+    icons: { icon: '/brand/MUJ_logo.png' },
   };
 }
 

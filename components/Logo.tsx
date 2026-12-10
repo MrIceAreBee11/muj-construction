@@ -11,22 +11,28 @@ interface LogoProps {
 }
 
 /**
- * Brand lockup MUJ: mark + wordmark.
+ * Brand lockup MUJ: lencana bundar + wordmark.
  *
- * PNG transparan adalah satu-satunya sumber logo. Jangan menggambar ulang
- * jadi inline SVG — percobaan sebelumnya menghasilkan mark yang jelas berbeda.
+ * Lencananya PNG transparan — latar putih di dalam lingkaran sudah dibuang,
+ * jadi ia duduk langsung di atas navbar gelap. Berkasnya sudah dipangkas pas
+ * ke lingkaran, sehingga ukuran CSS = diameter yang terlihat.
+ *
+ * Ukurannya sengaja sedikit lebih besar dari logo lama (48px, bukan 44px).
+ * Lingkaran tampak lebih kecil daripada bentuk persegi setinggi sama, dan huruf
+ * MUJ hanya mengisi sekitar 54% diameternya. 48px kira-kira 1,26x tinggi blok
+ * wordmark di sebelahnya — cukup untuk membingkainya tanpa menelannya.
  */
 export function Logo({ href, className, priority = false }: LogoProps) {
   return (
     <Link href={href} className="group flex shrink-0 items-center gap-3" aria-label="MUJ Construction">
       <Image
-        src="/brand/MUJ_trans_logo.png"
+        src="/brand/MUJ_logo.png"
         alt=""
-        width={44}
-        height={44}
+        width={48}
+        height={48}
         priority={priority}
         draggable={false}
-        className="h-10 w-auto object-contain transition-transform duration-500 group-hover:scale-105 md:h-11"
+        className="h-[42px] w-[42px] object-contain transition-transform duration-500 group-hover:scale-105 md:h-12 md:w-12"
       />
       <span className="flex flex-col">
         <span

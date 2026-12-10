@@ -58,7 +58,7 @@ export const siteConfig = {
   slogan: 'Quality Product, Honest Service, Great Value',
   foundedYear: '2019',
   foundedDate: '2019-11-17',
-  ogImage: `${SITE_URL}/brand/MUJ_trans_logo.png`,
+  ogImage: `${SITE_URL}/brand/MUJ_logo.png`,
   phones: ['+62 813-8002-5751'],
   /* Tiap email diberi peran, bukan sekadar urutan: footer menampilkannya sebagai
      tautan berlabel ("Email operasional"), dan labelnya diambil dari kamus
